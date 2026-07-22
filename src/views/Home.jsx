@@ -182,7 +182,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
             <article className="card" onClick={onAdd} style={{cursor:"pointer",padding:"26px 22px",border:"1.5px solid var(--line)"}}>
               <div style={{fontSize:34}}>📎</div>
               <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)",margin:"8px 0 5px"}}>{tr("학습자료 넣어 공부","Study my material")}</div>
-              <div style={{fontSize:13,color:"var(--sub)",lineHeight:1.6}}>{tr("학교 프린트·문제집·노트·PDF를 넣으면 핵심을 뽑아 복습시켜줘","Drop in handouts, notes, or PDFs")}</div>
+              <div style={{fontSize:13,color:"var(--sub)",lineHeight:1.6}}>{tr("학교 프린트·문제집·노트·PDF를 넣으면 핵심을 뽑아 복습시켜줘","Attach handouts, notes, or PDFs")}</div>
             </article>
           </div>
           {decks.length>0&&(
