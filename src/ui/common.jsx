@@ -156,7 +156,7 @@ const CHEERS=[
 function Cheer({style}){
   const [i,setI]=useState(()=>Math.floor(Math.random()*CHEERS.length));
   useEffect(()=>{const t=setInterval(()=>setI(v=>(v+1)%CHEERS.length),3500);return()=>clearInterval(t);},[]);
-  return <div style={{fontSize:13,color:"var(--pri-d)",fontWeight:600,textAlign:"center",lineHeight:1.6,transition:"opacity .3s",...style}}>💛 {tr(CHEERS[i][0],CHEERS[i][1])}</div>;
+  return <div style={{fontSize:13,color:"var(--pri-d)",fontWeight:600,textAlign:"center",lineHeight:1.6,transition:"opacity .3s",...style}}>❤️ {tr(CHEERS[i][0],CHEERS[i][1])}</div>;
 }
 
 
