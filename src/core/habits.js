@@ -11,6 +11,7 @@
    전부 풀이 '과정' 로그에서만 나오는 신호 — 답안지만 보는 서비스는 못 잰다. */
 import { scoreOf } from "./mastery.js";
 import { nodeById } from "./knowledgeGraph.js";
+import { tr } from "./platform.js";
 
 const DAY=864e5,WEEK=7*DAY;
 
@@ -123,53 +124,69 @@ function habitProfile(attempts){
 }
 
 /* 프로파일 → 상담용 해석 문장들 [{tone:'warn'|'good'|'info', text}] */
-function habitInsights(h,t){
-  t=t||((ko)=>ko);
+function habitInsights(h){
   const out=[];
   const pc=(v)=>Math.round(v*100);
   // ① 시작·계획
   if(h.giveupRate!=null&&h.giveupRate>=0.2)
-    out.push({tone:"warn",text:t("'모르겠어' 포기가 잦아요("+pc(h.giveupRate)+"%) — 난이도를 한 단계 낮춰 성공 경험부터 쌓는 게 좋아요.")});
+    out.push({tone:"warn",text:tr("'모르겠어' 포기가 잦아요("+pc(h.giveupRate)+"%) — 난이도를 한 단계 낮춰 성공 경험부터 쌓는 게 좋아요.",
+      "You give up (\"I don't know\") often ("+pc(h.giveupRate)+"%) — try dropping the difficulty a notch to build some quick wins first.")});
   if(h.setupShare!=null&&h.stagedN>=6&&h.setupShare>=0.6)
-    out.push({tone:"warn",text:t("오류의 "+pc(h.setupShare)+"%가 '식 세우기' 단계에서 나요 — 계산보다 문제→식 번역 훈련이 먼저예요.")});
+    out.push({tone:"warn",text:tr("오류의 "+pc(h.setupShare)+"%가 '식 세우기' 단계에서 나요 — 계산보다 문제→식 번역 훈련이 먼저예요.",
+      pc(h.setupShare)+"% of your errors happen at the 'setting up the equation' stage — practice translating the problem into an expression before drilling computation.")});
   // ② 수행 조절
   if(h.rapidWrongRate!=null&&h.rapidN>=4&&h.rapidWrongRate>=0.2)
-    out.push({tone:"warn",text:t("오답의 "+pc(h.rapidWrongRate)+"%가 평소보다 훨씬 빠른 풀이에서 나와요 — 찍기/서두름 패턴. 문제를 끝까지 읽는 습관부터.")});
+    out.push({tone:"warn",text:tr("오답의 "+pc(h.rapidWrongRate)+"%가 평소보다 훨씬 빠른 풀이에서 나와요 — 찍기/서두름 패턴. 문제를 끝까지 읽는 습관부터.",
+      pc(h.rapidWrongRate)+"% of your wrong answers come from much-faster-than-usual attempts — a guessing/rushing pattern. Start by reading the whole problem before answering.")});
   if(h.fastSlipRate!=null&&h.slipN>=6&&h.fastSlipRate>=0.35)
-    out.push({tone:"warn",text:t("계산 실수의 "+pc(h.fastSlipRate)+"%가 빨리 푼 문제에 몰려요 — 개념이 아니라 '덤벙'이 병목. 속도를 조금 늦추고 마지막 검산 한 줄.")});
+    out.push({tone:"warn",text:tr("계산 실수의 "+pc(h.fastSlipRate)+"%가 빨리 푼 문제에 몰려요 — 개념이 아니라 '덤벙'이 병목. 속도를 조금 늦추고 마지막 검산 한 줄.",
+      pc(h.fastSlipRate)+"% of your computation slips cluster in fast-solved problems — the bottleneck is carelessness, not concept. Slow down a little and add one line of final checking.")});
   if(h.wheelNodes&&h.wheelNodes.length>0){
-    const names=h.wheelNodes.slice(0,2).map(id=>nodeById(id)?.name||id).join(", ");
-    out.push({tone:"warn",text:t("헛바퀴 단원: "+names+" — 여러 번 시도해도 제자리예요. 같은 문제 반복 대신 선수 개념 보강이 먼저예요.")});
+    const names=h.wheelNodes.slice(0,2).map(id=>{const nd=nodeById(id);return nd?tr(nd.name,nd.en||nd.name):id;}).join(", ");
+    out.push({tone:"warn",text:tr("헛바퀴 단원: "+names+" — 여러 번 시도해도 제자리예요. 같은 문제 반복 대신 선수 개념 보강이 먼저예요.",
+      "Wheel-spinning units: "+names+" — no progress despite repeated attempts. Reinforce the prerequisite concepts instead of repeating the same problems.")});
   }
   // ③ 도움 추구
   if(h.hintRate!=null&&h.studyN>=8){
-    if(h.hintRate>=0.4)out.push({tone:"warn",text:t("힌트 의존도가 높아요 — 문제의 "+pc(h.hintRate)+"%에서 힌트를 찾았어요. 혼자 첫 발을 떼는 훈련이 필요해요.")});
-    else if(h.hintRate<=0.1&&h.giveupRate!=null&&h.giveupRate<=0.1)out.push({tone:"good",text:t("혼자 힘으로 부딪히는 비율이 높아요 — 자기주도 신호가 좋아요.")});
+    if(h.hintRate>=0.4)out.push({tone:"warn",text:tr("힌트 의존도가 높아요 — 문제의 "+pc(h.hintRate)+"%에서 힌트를 찾았어요. 혼자 첫 발을 떼는 훈련이 필요해요.",
+      "High hint reliance — you reached for a hint on "+pc(h.hintRate)+"% of problems. Practice taking the first step on your own.")});
+    else if(h.hintRate<=0.1&&h.giveupRate!=null&&h.giveupRate<=0.1)out.push({tone:"good",text:tr("혼자 힘으로 부딪히는 비율이 높아요 — 자기주도 신호가 좋아요.",
+      "You tackle problems on your own most of the time — a strong self-direction signal.")});
   }
   if(h.hintCorrect!=null&&h.soloCorrect!=null&&h.hintN>=4&&h.hintCorrect-h.soloCorrect>=0.25)
-    out.push({tone:"warn",text:t("힌트가 있으면 풀고(정답률 "+pc(h.hintCorrect)+"%) 없으면 막히는(정답률 "+pc(h.soloCorrect)+"%) 패턴 — 개념이 아니라 '시작 전략'이 병목이에요.")});
+    out.push({tone:"warn",text:tr("힌트가 있으면 풀고(정답률 "+pc(h.hintCorrect)+"%) 없으면 막히는(정답률 "+pc(h.soloCorrect)+"%) 패턴 — 개념이 아니라 '시작 전략'이 병목이에요.",
+      "You solve with a hint ("+pc(h.hintCorrect)+"% correct) but stall without one ("+pc(h.soloCorrect)+"% correct) — the bottleneck is your starting strategy, not the concept.")});
   // ④ 오답 성찰
   if(h.retryRate!=null&&h.wrongN>=5){
-    if(h.retryRate>=0.6)out.push({tone:"good",text:t("틀린 문제의 "+pc(h.retryRate)+"%를 며칠 안에 다시 잡았어요 — 끈기가 자산이에요.")});
-    else if(h.retryRate<=0.25)out.push({tone:"warn",text:t("틀린 문제를 다시 안 잡는 편이에요(재도전 "+pc(h.retryRate)+"%) — 오답 복습 루틴이 필요해요.")});
+    if(h.retryRate>=0.6)out.push({tone:"good",text:tr("틀린 문제의 "+pc(h.retryRate)+"%를 며칠 안에 다시 잡았어요 — 끈기가 자산이에요.",
+      "You revisited "+pc(h.retryRate)+"% of missed problems within a few days — persistence is an asset here.")});
+    else if(h.retryRate<=0.25)out.push({tone:"warn",text:tr("틀린 문제를 다시 안 잡는 편이에요(재도전 "+pc(h.retryRate)+"%) — 오답 복습 루틴이 필요해요.",
+      "You tend not to revisit missed problems (retry rate "+pc(h.retryRate)+"%) — a review-your-mistakes routine would help.")});
   }
   if(h.retryWinRate!=null&&h.retriedN>=4&&h.retryWinRate>=0.7)
-    out.push({tone:"good",text:t("다시 잡은 문제의 "+pc(h.retryWinRate)+"%를 이겨냈어요 — 복습이 실제로 통하고 있어요.")});
+    out.push({tone:"good",text:tr("다시 잡은 문제의 "+pc(h.retryWinRate)+"%를 이겨냈어요 — 복습이 실제로 통하고 있어요.",
+      "You turned around "+pc(h.retryWinRate)+"% of the problems you retried — review is actually working.")});
   if(h.trapRepeatRate!=null&&h.trapRepeatRate>=0.6)
-    out.push({tone:"warn",text:t("같은 함정에 반복해서 빠져요(오개념 재출현 "+pc(h.trapRepeatRate)+"%) — 틀릴 때마다 '함정 이름'을 소리 내 말하는 오답노트 습관이 필요해요.")});
+    out.push({tone:"warn",text:tr("같은 함정에 반복해서 빠져요(오개념 재출현 "+pc(h.trapRepeatRate)+"%) — 틀릴 때마다 '함정 이름'을 소리 내 말하는 오답노트 습관이 필요해요.",
+      "You keep falling into the same trap (misconception recurs "+pc(h.trapRepeatRate)+"% of the time) — try naming the trap out loud each time you miss it, as a mistake-log habit.")});
   // ⑤ 꾸준함·분산
   if(h.daysPerWeek!=null&&h.n>=12){
-    if(h.daysPerWeek>=4)out.push({tone:"good",text:t("주 "+Math.round(h.daysPerWeek)+"일 꾸준히 공부해요 — 분산 연습이 기억을 오래 가게 해요.")});
-    else if(h.daysPerWeek<=1.5)out.push({tone:"warn",text:t("공부가 주 1~2일에 몰려 있어요 — 짧게라도 주 3일 이상으로 나누면 같은 시간에 더 오래 남아요.")});
+    if(h.daysPerWeek>=4)out.push({tone:"good",text:tr("주 "+Math.round(h.daysPerWeek)+"일 꾸준히 공부해요 — 분산 연습이 기억을 오래 가게 해요.",
+      "You study "+Math.round(h.daysPerWeek)+" days a week consistently — spaced practice helps memory stick longer.")});
+    else if(h.daysPerWeek<=1.5)out.push({tone:"warn",text:tr("공부가 주 1~2일에 몰려 있어요 — 짧게라도 주 3일 이상으로 나누면 같은 시간에 더 오래 남아요.",
+      "Your studying is bunched into 1-2 days a week — spreading it to 3+ days, even in short sessions, makes the same time stick longer.")});
   }
   if(h.durRecent!=null&&h.durPrev!=null&&h.durPrev>0){
     const d=(h.durRecent-h.durPrev)/h.durPrev;
-    if(d<=-0.2)out.push({tone:"good",text:t("풀이 속도가 빨라지고 있어요 ("+h.durPrev+"초 → "+h.durRecent+"초) — 절차가 자동화되는 중.")});
+    if(d<=-0.2)out.push({tone:"good",text:tr("풀이 속도가 빨라지고 있어요 ("+h.durPrev+"초 → "+h.durRecent+"초) — 절차가 자동화되는 중.",
+      "Your solving speed is improving ("+h.durPrev+"s → "+h.durRecent+"s) — the procedure is becoming automatic.")});
   }
   // 🧩 지식 조합
   if(h.integGap!=null){
-    if(h.integGap>=0.25)out.push({tone:"warn",text:t("개념을 '조합'하는 문제에서 무너져요 — 기본 정답률 "+pc(h.basicAcc)+"% vs 응용 "+pc(h.applyAcc)+"%. 아는 것끼리 섞은 2단원 융합 문제 훈련이 처방이에요.")});
-    else if(h.integGap<=0.08&&h.applyAcc>=0.6)out.push({tone:"good",text:t("배운 개념을 섞어 쓰는 힘이 좋아요 — 응용·서술에서도 정확도가 유지돼요("+pc(h.applyAcc)+"%).")});
+    if(h.integGap>=0.25)out.push({tone:"warn",text:tr("개념을 '조합'하는 문제에서 무너져요 — 기본 정답률 "+pc(h.basicAcc)+"% vs 응용 "+pc(h.applyAcc)+"%. 아는 것끼리 섞은 2단원 융합 문제 훈련이 처방이에요.",
+      "You struggle when problems 'combine' concepts — basic accuracy "+pc(h.basicAcc)+"% vs. applied "+pc(h.applyAcc)+"%. Practice with 2-unit blended problems mixing things you already know.")});
+    else if(h.integGap<=0.08&&h.applyAcc>=0.6)out.push({tone:"good",text:tr("배운 개념을 섞어 쓰는 힘이 좋아요 — 응용·서술에서도 정확도가 유지돼요("+pc(h.applyAcc)+"%).",
+      "You're strong at combining concepts you've learned — accuracy holds up even on applied/free-response problems ("+pc(h.applyAcc)+"%).")});
   }
   return out;
 }

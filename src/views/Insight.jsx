@@ -6,7 +6,7 @@
    ③ 성장: 요인별 주간 시계열 + 최소제곱 회귀 기울기(주당 성장률).
    데이터 = 시도 로그(ng:attempts). 데이터가 적으면 데모 미리보기 제공.
 ════════════════════════════════════════════════════════════════ */
-import { tr } from "../core/platform.js";
+import { CFG, tr } from "../core/platform.js";
 import { MathText } from "../ui/math.jsx";
 import { allAttempts } from "../core/attempts.js";
 import { COURSES, FACTORS, GRAPH_EDGES, GRAPH_NODES, courseOf, dependentsOf, errTypeById, impactOf, nodeById, prereqsOf, strandOf, traceRootCauses } from "../core/knowledgeGraph.js";
@@ -164,11 +164,13 @@ function Insight({onExit,studentName}){
     const m=st&&st.m!=null?st.m:null;
     const r=8+Math.min(st?st.n:0,12)*0.45;
     const dim=rel&&n.id!==sel&&!rel.up.has(n.id)&&!rel.down.has(n.id);
-    const label=n.name.length>9?n.name.slice(0,9)+"…":n.name;
+    const nName=tr(n.name,n.en||n.name);
+    const label=nName.length>9?nName.slice(0,9)+"…":nName;
+    const cName=(c=>c&&tr(c.name,c.en||c.name))(courseOf(n.id));
     return(
       <g key={n.id} transform={`translate(${p.x},${p.y})`} style={{cursor:"pointer"}} opacity={dim?0.25:1}
         onClick={()=>pick(n.id)}>
-        <title>{(courseOf(n.id)?.name||"")+" · "+n.name+(m!=null?" — "+tr("숙련도 ","mastery ")+pct(m)+(st.indirect?tr(" (간접 추정)"," (inferred)"):" · "+st.n+tr("회"," attempts")):"")}</title>
+        <title>{(cName||"")+" · "+nName+(m!=null?" — "+tr("숙련도 ","mastery ")+pct(m)+(st.indirect?tr(" (간접 추정)"," (inferred)"):" · "+st.n+tr("회"," attempts")):"")}</title>
         {n.id===sel&&<circle r={r+5.5} fill="none" stroke="#6C5CE7" strokeWidth="2.5" opacity=".9"/>}
         <circle r={r} fill={mColor(m)} stroke={strandOf(n.id)?.color||"#888"} strokeWidth="2" strokeDasharray={st&&st.indirect?"3 3":undefined}/>
         {st&&st.n>0&&<text y={4} textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff">{st.n}</text>}
@@ -178,7 +180,7 @@ function Insight({onExit,studentName}){
 
   const courseHeads=COURSES.map(c=>(
     <text key={c.id} x={layout.left+c.order*layout.colW} y={26} textAnchor="middle"
-      fontSize="12" fontWeight="800" fill="#5A48E0" fontFamily="'Inter',sans-serif">{c.name}</text>));
+      fontSize="12" fontWeight="800" fill="#5A48E0" fontFamily="'Inter',sans-serif">{tr(c.name,c.en||c.name)}</text>));
 
   /* ── 요인 레이더 ── */
   function Radar(){
@@ -194,7 +196,7 @@ function Insight({onExit,studentName}){
         {prev.some(v=>v!=null)&&<polygon points={poly(prev)} fill="none" stroke="#B7B1D6" strokeWidth="1.6" strokeDasharray="4 3"/>}
         <polygon points={poly(cur)} fill="rgba(108,92,231,.22)" stroke="#6C5CE7" strokeWidth="2.2"/>
         {FACTORS.map((f,i)=>{const[x,y]=pt(i,1.17);return(
-          <text key={f.id} x={x} y={y} textAnchor="middle" fontSize="11" fontWeight="700" fill={f.color}>{f.name}</text>);})}
+          <text key={f.id} x={x} y={y} textAnchor="middle" fontSize="11" fontWeight="700" fill={f.color}>{tr(f.name,f.en)}</text>);})}
       </svg>);
   }
 
@@ -274,9 +276,9 @@ function Insight({onExit,studentName}){
             <div className="card" style={{padding:"18px 20px",marginTop:14}}>
               <div style={{display:"flex",alignItems:"baseline",gap:10,flexWrap:"wrap"}}>
                 <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)"}}>
-                  {courseOf(sel)?.name} · {selNode.name}
+                  {tr(courseOf(sel)?.name,courseOf(sel)?.en||courseOf(sel)?.name)} · {tr(selNode.name,selNode.en||selNode.name)}
                 </div>
-                <span className="subj-badge" style={{background:(strandOf(sel)?.color||"#888")+"22",color:strandOf(sel)?.color}}>{strandOf(sel)?.name}</span>
+                <span className="subj-badge" style={{background:(strandOf(sel)?.color||"#888")+"22",color:strandOf(sel)?.color}}>{tr(strandOf(sel)?.name,strandOf(sel)?.en||strandOf(sel)?.name)}</span>
                 <span style={{fontSize:13,fontWeight:800,color:mColor(selSt?.m)}}>
                   {mLabel(selSt?.m)}
                   {selSt?.m!=null&&" · "+pct(selSt.m)+(selSt.se!=null?" ±"+Math.round((selSt.ciHigh-selSt.ciLow)/2*100)+"p":"")}
@@ -298,7 +300,7 @@ function Insight({onExit,studentName}){
                     <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center"}}>
                       <span className="eyebrow">{tr("오류 유형","Error types")}</span>
                       {entries.map(([id,n])=>{const et=errTypeById(id);return(
-                        <span key={id} className="subj-badge" title={et?.desc||""} style={{background:(et?.color||"#888")+"22",color:et?.color||"var(--sub)"}}>{(et?.name||id)+" "+n}</span>);})}
+                        <span key={id} className="subj-badge" title={et?tr(et.desc,et.descEn||et.desc):""} style={{background:(et?.color||"#888")+"22",color:et?.color||"var(--sub)"}}>{(et?tr(et.name,et.en||et.name):id)+" "+n}</span>);})}
                       {selErr.avgDur!=null&&<span style={{fontSize:11.5,color:"var(--sub)"}}>{tr("평균 풀이 ","avg ")}{selErr.avgDur}{tr("초","s")}</span>}
                     </div>
                     {insight&&<div style={{fontSize:12.5,color:"var(--pri-d)",fontWeight:700,marginTop:6}}>💡 {insight}</div>}
@@ -322,7 +324,7 @@ function Insight({onExit,studentName}){
                       {tr("의심도 ","suspicion ")}{Math.round(c.suspicion*100)}
                     </span>
                     <div style={{minWidth:0}}>
-                      <b style={{fontSize:13.5}}>{courseOf(c.id)?.name} · {c.node.name}</b>
+                      <b style={{fontSize:13.5}}>{tr(courseOf(c.id)?.name,courseOf(c.id)?.en||courseOf(c.id)?.name)} · {tr(c.node.name,c.node.en||c.node.name)}</b>
                       <span style={{fontSize:12,color:"var(--sub)",marginLeft:6}}>
                         {c.measured?tr("숙련도 ","mastery ")+pct(c.mastery)+(c.n>0?" · "+c.n+tr("회"," attempts"):tr(" · 간접 추정"," · inferred")):tr("아직 미측정 — 확인 필요","not yet measured")}
                       </span>
@@ -358,7 +360,7 @@ function Insight({onExit,studentName}){
               {weakList.map((x,i)=>(
                 <div key={x.id} onClick={()=>{setTab("graph");pick(x.id);}} style={{display:"flex",alignItems:"center",gap:10,padding:"7px 8px",borderRadius:10,cursor:"pointer"}}>
                   <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,color:"var(--pri-d)",width:22}}>{i+1}</span>
-                  <b style={{fontSize:13.5}}>{courseOf(x.id)?.name} · {nodeById(x.id).name}</b>
+                  <b style={{fontSize:13.5}}>{tr(courseOf(x.id)?.name,courseOf(x.id)?.en||courseOf(x.id)?.name)} · {tr(nodeById(x.id).name,nodeById(x.id).en||nodeById(x.id).name)}</b>
                   <span style={{fontSize:12,color:mColor(x.st.m),fontWeight:800}}>{pct(x.st.m)}</span>
                   <span style={{fontSize:11.5,color:"var(--sub)",marginLeft:"auto"}}>{tr("후속 ","+")}{x.impact}{tr("개 단원 영향"," units affected")}</span>
                 </div>))}
@@ -378,12 +380,12 @@ function Insight({onExit,studentName}){
                 return(
                   <div key={f.id} className="card" style={{padding:"13px 16px"}}>
                     <div style={{display:"flex",alignItems:"baseline",gap:8}}>
-                      <b style={{color:f.color,fontSize:14}}>{f.name}</b>
-                      <span style={{fontSize:11,color:"var(--sub)"}}>{f.en}</span>
+                      <b style={{color:f.color,fontSize:14}}>{tr(f.name,f.en)}</b>
+                      {CFG.lang!=="en"&&<span style={{fontSize:11,color:"var(--sub)"}}>{f.en}</span>}
                       <span style={{marginLeft:"auto",fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:19,color:f.color}}>{pct(s.cur)}</span>
                       {s.delta!=null&&<span style={{fontSize:12,fontWeight:800,color:s.delta>=0?"#1E9E5A":"#D9534F"}}>{(s.delta>=0?"▲":"▼")+Math.abs(Math.round(s.delta*100))}p</span>}
                     </div>
-                    <div style={{fontSize:12,color:"var(--sub)",marginTop:3}}>{f.desc}</div>
+                    <div style={{fontSize:12,color:"var(--sub)",marginTop:3}}>{tr(f.desc,f.descEn||f.desc)}</div>
                     <div className="bar" style={{marginTop:8}}><i style={{width:Math.round((s.cur||0)*100)+"%",background:f.color}}/></div>
                   </div>);})}
             </div>
@@ -391,7 +393,7 @@ function Insight({onExit,studentName}){
           {/* 학습 습관 — SRL(자기조절학습) 5차원 + 지식 조합. 풀이 '과정'에서만 나오는 행동 신호 */}
           {habits.n>=5&&(()=>{
             const H=habits;
-            const wheelNames=H.wheelNodes.slice(0,2).map(id=>nodeById(id)?.name||id).join(", ");
+            const wheelNames=H.wheelNodes.slice(0,2).map(id=>{const nd=nodeById(id);return nd?tr(nd.name,nd.en||nd.name):id;}).join(", ");
             const gapTxt=H.integGap==null?"—":(H.integGap>=0?"−":"+")+Math.abs(Math.round(H.integGap*100))+"p";
             const DIMS=[
               {t:tr("① 시작·계획","① Initiation"),rows:[
@@ -460,7 +462,7 @@ function Insight({onExit,studentName}){
               return(
                 <div key={f.id} className="card" style={{padding:"14px 16px"}}>
                   <div style={{display:"flex",alignItems:"baseline",gap:8,marginBottom:6}}>
-                    <b style={{color:f.color,fontSize:13.5}}>{f.name}</b>
+                    <b style={{color:f.color,fontSize:13.5}}>{tr(f.name,f.en)}</b>
                     <span style={{marginLeft:"auto",fontSize:12.5,fontWeight:800,color:(s.slope||0)>=0?"#1E9E5A":"#D9534F"}}>
                       {tr("성장률 ","slope ")}{slopeTxt(s.slope)}
                     </span>
@@ -500,8 +502,8 @@ function Insight({onExit,studentName}){
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:6}}>
                 {trends.slice(0,10).map(t=>(
                   <div key={t.id} onClick={()=>{setTab("graph");pick(t.id);}} style={{display:"flex",gap:8,alignItems:"center",padding:"6px 8px",borderRadius:9,cursor:"pointer"}}>
-                    <span style={{fontSize:13,fontWeight:800,color:t.slope>=0?"#1E9E5A":"#D9534F",width:74}}>{(t.slope>=0?"▲ +":"▼ ")+(Math.round(t.slope*1000)/10)+"p/주"}</span>
-                    <span style={{fontSize:13}}>{courseOf(t.id)?.name} · {nodeById(t.id)?.name}</span>
+                    <span style={{fontSize:13,fontWeight:800,color:t.slope>=0?"#1E9E5A":"#D9534F",width:74}}>{(t.slope>=0?"▲ +":"▼ ")+(Math.round(t.slope*1000)/10)+tr("p/주","p/wk")}</span>
+                    <span style={{fontSize:13}}>{tr(courseOf(t.id)?.name,courseOf(t.id)?.en||courseOf(t.id)?.name)} · {tr(nodeById(t.id)?.name,nodeById(t.id)?.en||nodeById(t.id)?.name)}</span>
                     <span style={{fontSize:11,color:"var(--sub)",marginLeft:"auto"}}>{t.n}{tr("회","x")}</span>
                   </div>))}
               </div>
