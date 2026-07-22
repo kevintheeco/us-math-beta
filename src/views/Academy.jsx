@@ -152,7 +152,7 @@ function AcademyApp(){
           </span>
           <span style={{marginLeft:"auto",display:"inline-flex",gap:6}}>
             <button className="btn gho sm" onClick={()=>{setLinkOpen(true);if(!sharedList)loadShared();}}>🔗 {tr("홈학습 연동","Home-study link")}</button>
-            {activeStu&&<button className="btn gho sm" onClick={()=>setView("insight")}>📊 {tr("성장 인사이트","Growth insight")}</button>}
+            {activeStu&&<button className="btn gho sm" onClick={()=>setView("insight")}>{tr("성장 인사이트","Growth insight")}</button>}
             {hasDemo
               ?<button className="btn gho sm" onClick={clearDemo} title={tr("불러온 학생 목록과 기록만 지웁니다 — 직접 등록한 학생은 남아요","Removes only the loaded sample list; real students are kept")}>🧹 {tr("불러온 목록 지우기","Clear loaded list")}</button>
               :<button className="btn gho sm" onClick={seedDemo} title={tr("6개월 학습 데이터를 가진 학생 5명의 목록을 불러와 대시보드를 미리 봅니다","Load a sample roster of 5 students with 6 months of history")}>👥 {tr("학생 목록 불러오기","Load student list")}</button>}
@@ -244,7 +244,7 @@ function AcademyApp(){
       {linkDialog}
       <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
         {students.length>0&&<button className="btn pri" onClick={()=>setView("dash")}>📋 {tr("학원 대시보드 — 전체 학생 한눈에","Dashboard — all students")}</button>}
-        {activeStu&&<button className="btn gho" onClick={()=>setView("insight")}>📊 {activeStu.name+tr(" 성장 인사이트"," growth insight")}</button>}
+        {activeStu&&<button className="btn gho" onClick={()=>setView("insight")}>{activeStu.name+tr(" 성장 인사이트"," growth insight")}</button>}
       </div>
     </section>
   </>);

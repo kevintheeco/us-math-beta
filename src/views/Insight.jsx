@@ -227,7 +227,7 @@ function Insight({onExit,studentName}){
   return(
     <section>
       <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginBottom:14}}>
-        <h2 style={{margin:0,fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:22,color:"var(--ink)"}}>{tr("📊 성장 인사이트","📊 Growth insight")}{studentName?" · "+studentName:""}</h2>
+        <h2 style={{margin:0,fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:22,color:"var(--ink)"}}>{tr("성장 인사이트","Growth insight")}{studentName?" · "+studentName:""}</h2>
         <span style={{fontSize:12,color:"var(--sub)"}}>
           {tr("시도 ","attempts ")}{attempts.length}{tr("회 · 측정 단원 "," · units measured ")}{measuredN}
         </span>

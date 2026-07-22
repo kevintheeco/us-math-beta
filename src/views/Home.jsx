@@ -196,13 +196,13 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
             </button>
           )}
           <div className="row" style={{marginBottom:12}}>
-            {onInsight&&<button className="btn gho sm" onClick={onInsight}>{tr("📊 성장 인사이트","📊 Growth insight")}</button>}
+            {onInsight&&<button className="btn gho sm" onClick={onInsight}>{tr("성장 인사이트","Growth insight")}</button>}
           </div>
         </>
       ):(
         <div className="row" style={{marginBottom:18}}>
           <button className="btn pri" onClick={onAdd}>{tr("+ 공부한 거 추가","+ Add material")}</button>
-          {onInsight&&<button className="btn gho" onClick={onInsight}>{tr("📊 성장 인사이트","📊 Growth insight")}</button>}
+          {onInsight&&<button className="btn gho" onClick={onInsight}>{tr("성장 인사이트","Growth insight")}</button>}
         </div>
       )}
       {decks.length===0?(
