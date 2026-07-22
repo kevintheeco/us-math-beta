@@ -1,13 +1,12 @@
 import { CFG, LS, STORAGE_CAP, _idb, exportBackup, formatSize, getStorageSize, importBackup, tr } from "../core/platform.js";
 import { COMPANY_MODE, MODELS, QMODELS, callClaude, callGemini } from "../core/ai.js";
-import { Prof } from "../ui/common.jsx";
 import React from "react";
 const { useState, useEffect, useRef, useCallback } = React;
 
 function Onboard({onDone,edition="general"}){
   return(
     <div className="card panel">
-      <div style={{textAlign:"center"}}><Prof size={84}/></div>
+      <div style={{textAlign:"center"}}><span className="wordmark" style={{fontSize:36}}>Provee<span className="wm-dot"/></span></div>
       <h2 className="jua" style={{textAlign:"center",margin:"4px 0 0",fontSize:24}}>{tr("안녕! 나 니가 교수야 👋","Hi! I'm your Prof 👋")}</h2>
       <p className="muted" style={{textAlign:"center",margin:0,fontSize:13.5,lineHeight:1.7}}>
         {tr("시작하려면 네 Anthropic API 키가 필요해. 공부한 걸 넣어주면 문제 내고 채점해줄게.","To start you'll need your Anthropic API key. Add what you studied and I'll quiz and grade you.")}
