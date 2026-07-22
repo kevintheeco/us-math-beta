@@ -724,7 +724,7 @@ function Study({deck:initial,subjects,onExit}){
   const subj=subjects?.find(s=>s.id===deck.subjId);
   const s=deckSummary(deck);
   const v=ev?.verdict;
-  const vTone=v==="correct"?"mint":v==="incorrect"?"rose":"gold";
+  const vTone=v==="correct"?"success":v==="incorrect"?"error":"warning";
   const vLabel=v==="correct"?T("오 정확해! 💯","Spot on! 💯"):v==="incorrect"?T("이건 다시 보자 🔁","Let's revisit this 🔁"):T("거의 다 왔어 ✏️","Almost there ✏️");
   const isDeriving=phase==="derive_load"||phase==="derive_step"||phase==="derive_done";
   const isActive=phase==="answering"||phase==="grading"||phase==="result"||phase==="dontknow"||isDeriving||phase==="followup";
@@ -848,7 +848,7 @@ function Study({deck:initial,subjects,onExit}){
                 <input className="field" autoFocus disabled={quizGraded||quizShortChecking}
                   placeholder={T("정답을 입력해줘","Type your answer")}
                   value={quizGraded?quizSel:(quizSel||"")} onChange={e=>setQuizSel(e.target.value)}
-                  style={{marginBottom:12,borderColor:quizGraded?(quizCorrect?"#3BB371":"#E06666"):undefined}}/>
+                  style={{marginBottom:12,borderColor:quizGraded?(quizCorrect?"var(--success)":"var(--error)"):undefined}}/>
                 {!quizGraded&&(
                   <button className="btn pri" type="submit" disabled={quizShortChecking||!String(quizSel||"").trim()}>
                     {quizShortChecking?T("채점 중…","Checking…"):T("제출","Submit")}
@@ -859,7 +859,7 @@ function Study({deck:initial,subjects,onExit}){
 
             {quizGraded&&(
               <div style={{marginTop:18,borderTop:"1px solid var(--line)",paddingTop:14}}>
-                <div style={{fontSize:15,fontWeight:800,color:quizCorrect?"#1E9E5A":"#D9534F",marginBottom:8}}>
+                <div style={{fontSize:15,fontWeight:800,color:quizCorrect?"var(--success)":"var(--error)",marginBottom:8}}>
                   {quizCorrect?T("정답이야! 🎉","Correct! 🎉"):T("아쉬워, 다시 보자 🔁","Not quite — let's review 🔁")}
                 </div>
                 {quizItem.format==="short"&&!quizCorrect&&(

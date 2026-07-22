@@ -288,7 +288,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
   }
 
   const pct=maxScore?Math.round(score/maxScore*100):0;
-  const vColor=(v)=>v==="correct"?"#1E9E5A":v==="incorrect"?"#D9534F":"#C98A00";
+  const vColor=(v)=>v==="correct"?"var(--success)":v==="incorrect"?"var(--error)":"var(--warning)";
   const vLabel=(v)=>v==="correct"?T("정답","Correct"):v==="incorrect"?T("오답","Wrong"):T("부분","Partial");
 
   // ── 오류 프로파일: 문항 채점의 error/factors 집계 (결과·학부모 리포트 공용) ──
