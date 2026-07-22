@@ -1,5 +1,5 @@
 import { CFG, DECKS_KEY, LS, dk, tr } from "../core/platform.js";
-import { Prof, RateBar, ratePct } from "../ui/common.jsx";
+import { RateBar, ratePct } from "../ui/common.jsx";
 import { deckSummary } from "../core/srs.js";
 import React from "react";
 const { useState, useEffect, useRef, useCallback } = React;
@@ -155,7 +155,6 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
   return(
     <section>
       <div className="hero">
-        <Prof size={66}/>
         <div>
           {nick&&<div style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--pri)",marginBottom:4}}>{tr("안녕, ","Hi, ")}{nick}! 👋</div>}
           {onUnits?(
