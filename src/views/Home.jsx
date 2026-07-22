@@ -159,7 +159,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
           {nick&&<div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--pri)",marginBottom:4}}>{tr("안녕, ","Hi, ")}{nick}! 👋</div>}
           {onUnits?(
             <>
-              <h2>{tr(<>중·고등 수학,<br/>단원별로 정복하자</>,<>Middle·High math,<br/>unit by unit</>)}</h2>
+              <h2>{tr(<>중·고등 수학,<br/>단원별로 정복하자</>,<>Middle·High School Math,<br/>unit by unit</>)}</h2>
               <p>{tr(<>교과서 단원을 고르거나, 학교 프린트·노트를 넣어줘.<br/>맞히면 뜸하게, 틀리면 자주 — 그게 장기기억의 비결이야.</>,<>Pick a textbook unit or drop in your own notes.<br/>Right → less often, wrong → more often.</>)}</p>
             </>
           ):(
