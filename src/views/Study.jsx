@@ -1342,29 +1342,9 @@ function Study({deck:initial,subjects,onExit}){
                         {T("🔄 변형문제로 바로 풀래","🔄 Jump to a variant")}</button>
                     )}
                     {submitErr&&<div className="err">{submitErr}</div>}
-                    {/* 교수 캐릭터 도움 말풍선 ('여기가 내 한계야') */}
-                    {(limitBusy||limitHelp)&&(
-                      <div style={{display:"flex",gap:9,alignItems:"flex-start",background:"#FFF9EC",
-                        border:"1.5px solid #FFE3A3",borderRadius:14,padding:"11px 13px",margin:"2px 0"}}>
-                        <div style={{flexShrink:0,marginTop:-2}}><Prof size={40}/></div>
-                        <div style={{minWidth:0,flex:1}}>
-                          <div style={{fontSize:10.5,fontWeight:700,color:"#946200",letterSpacing:".3px",marginBottom:3}}>{T("니가교수의 도움","Prof's nudge")}</div>
-                          {limitBusy
-                            ?<div style={{display:"flex",alignItems:"center",gap:8,color:"#946200",fontSize:12.5}}>
-                                <span className="spinner" style={{width:13,height:13,borderWidth:2}}/>{T("네 답을 보는 중…","Reading your answer…")}</div>
-                            :<MathText text={limitHelp} tag="div" style={{fontSize:13.5,color:"#5B4600",lineHeight:1.7}}/>}
-                          {limitHelp&&!limitBusy&&<div style={{fontSize:11,color:"#946200",marginTop:6}}>{T("힌트 보고 이어서 써봐 — 다 쓰면 '📖 제출·해설 보기'","Use the nudge, keep writing — then '📖 Submit & see explanation'")}</div>}
-                        </div>
-                      </div>
-                    )}
                     <div className="row note-foot">
                       <button className="btn pri" onClick={()=>submit()} disabled={phase==="grading"||limitBusy}
                         title={T("내 답을 채점하고 해설을 봐 (끝내는 길)","Grade my answer and see the explanation (the finishing path)")}>{T("📖 제출·해설 보기","📖 Submit & see explanation")}</button>
-                      <button className="btn gho" onClick={handleLimit} disabled={phase==="grading"||limitBusy}
-                        style={{borderColor:"#FFC24B",color:"#946200"}}
-                        title={T("쓰다 막혔을 때 — 교수님이 정답 대신 살짝 도와줘 (레벨 안 깎임)","Stuck mid-answer — Prof nudges you without giving the answer (level kept)")}>
-                        {limitBusy?T("도와주는 중…","Helping…"):T("🙋 여기가 내 한계야","🙋 I'm stuck here")}</button>
-                      <button className="btn gho" onClick={handleDontKnow} disabled={phase==="grading"||limitBusy}>{T("모르겠어 😅","Don't know 😅")}</button>
                       <button className="btn gho" onClick={skipConcept} disabled={phase==="grading"||limitBusy} title={T("이 개념은 오늘 패스 (레벨 안 깎임)","Skip this concept today (level kept)")}>{T("패스 ⏭️","Skip ⏭️")}</button>
                     </div>
                   </>
