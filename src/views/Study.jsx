@@ -1272,21 +1272,6 @@ function Study({deck:initial,subjects,onExit}){
               </div>
             ):(
               <div className="card notecol" style={{padding:14,display:"flex",flexDirection:"column",gap:10}}>
-                {(phase==="grading"||followupBusy)&&(
-                  <div style={{display:"flex",flexDirection:"column",gap:7,padding:"4px 0 6px"}}>
-                    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-                      <span style={{fontSize:13,fontWeight:600,color:gradeProg>=100?"var(--mint)":"var(--pri-d)"}}>
-                        🧠 {gradeProg<40?T("답안 읽는 중…","Reading your answer…"):gradeProg<75?T("개념이랑 비교하는 중…","Comparing with the concept…"):gradeProg>=100?T("완료!","Done!"):T("피드백 정리하는 중…","Writing feedback…")}
-                      </span>
-                      <span style={{fontSize:14,fontWeight:700,color:gradeProg>=100?"var(--mint)":"var(--pri-d)"}}>{gradeProg}%</span>
-                    </div>
-                    <div style={{height:10,borderRadius:8,background:"#F0EDFA",overflow:"hidden"}}>
-                      <div style={{height:"100%",borderRadius:8,
-                        background:gradeProg>=100?"var(--mint)":"linear-gradient(90deg,var(--pri-d),var(--mint))",
-                        width:gradeProg+"%",transition:"width .3s ease"}}/>
-                    </div>
-                  </div>
-                )}
                 {inputMode==="note"?(<>
                 <PenPad ref={padRef} kind="answer" hideOcr penOnlyDefault={true} disabled={phase==="grading"||followupBusy}
                   onTypeMode={()=>setInputMode("type")}
@@ -1329,6 +1314,21 @@ function Study({deck:initial,subjects,onExit}){
                     fontSize:15,lineHeight:1.8,resize:"vertical",outline:"none",background:"#FFFDF8",color:"var(--ink)"}}
                 />
                 </>)}
+                {(phase==="grading"||followupBusy)&&(
+                  <div className="note-foot" style={{display:"flex",flexDirection:"column",gap:7}}>
+                    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                      <span style={{fontSize:13,fontWeight:600,color:gradeProg>=100?"var(--mint)":"var(--pri-d)"}}>
+                        🧠 {gradeProg<40?T("답안 읽는 중…","Reading your answer…"):gradeProg<75?T("개념이랑 비교하는 중…","Comparing with the concept…"):gradeProg>=100?T("완료!","Done!"):T("피드백 정리하는 중…","Writing feedback…")}
+                      </span>
+                      <span style={{fontSize:14,fontWeight:700,color:gradeProg>=100?"var(--mint)":"var(--pri-d)"}}>{gradeProg}%</span>
+                    </div>
+                    <div style={{height:10,borderRadius:8,background:"#F0EDFA",overflow:"hidden"}}>
+                      <div style={{height:"100%",borderRadius:8,
+                        background:gradeProg>=100?"var(--mint)":"linear-gradient(90deg,var(--pri-d),var(--mint))",
+                        width:gradeProg+"%",transition:"width .3s ease"}}/>
+                    </div>
+                  </div>
+                )}
                 {phase==="answering"&&(
                   <>
                     {concept?.deriveMode==="derive"&&(
