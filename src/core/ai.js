@@ -1,14 +1,14 @@
 import { CFG, ocrModel } from "./platform.js";
 import { normErrType, normStage } from "./knowledgeGraph.js";
 const MODELS=[
-  {id:"claude-sonnet-4-6",label:"Sonnet 4.6 · 추천"},
-  {id:"claude-haiku-4-5-20251001",label:"Haiku 4.5 · 가장 저렴"},
-  {id:"claude-opus-4-8",label:"Opus 4.8 · 가장 똑똑"},
+  {id:"claude-sonnet-4-6",labelKo:"Sonnet 4.6 · 추천",labelEn:"Sonnet 4.6 · Recommended"},
+  {id:"claude-haiku-4-5-20251001",labelKo:"Haiku 4.5 · 가장 저렴",labelEn:"Haiku 4.5 · Cheapest"},
+  {id:"claude-opus-4-8",labelKo:"Opus 4.8 · 가장 똑똑",labelEn:"Opus 4.8 · Smartest"},
 ];
 const QMODELS=[
-  {id:"claude-haiku-4-5-20251001",label:"Haiku 4.5 · 빠름 (권장)"},
-  {id:"claude-sonnet-4-6",label:"Sonnet 4.6 · 정확"},
-  {id:"claude-opus-4-8",label:"Opus 4.8 · 최고 품질"},
+  {id:"claude-haiku-4-5-20251001",labelKo:"Haiku 4.5 · 빠름 (권장)",labelEn:"Haiku 4.5 · Fast (recommended)"},
+  {id:"claude-sonnet-4-6",labelKo:"Sonnet 4.6 · 정확",labelEn:"Sonnet 4.6 · Accurate"},
+  {id:"claude-opus-4-8",labelKo:"Opus 4.8 · 최고 품질",labelEn:"Opus 4.8 · Best quality"},
 ];
 
 // opts: { cache:bool, maxTok:number, model:string }

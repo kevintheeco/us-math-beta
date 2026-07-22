@@ -101,18 +101,18 @@ function KeyForm({onSaved,cta,showCancel,onCancel,edition="general"}){
         <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">{tr(" 키 발급 →"," Get a key →")}</a></p>
       <div className="selectrow"><label>{tr("채점·해설 모델","Grading & explanation model")}</label>
         <select className="field" value={model} onChange={e=>setModel(e.target.value)}>
-          {MODELS.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}
+          {MODELS.map(m=><option key={m.id} value={m.id}>{tr(m.labelKo,m.labelEn)}</option>)}
         </select></div>
       <div className="selectrow"><label>{tr("문제 생성 모델","Question generation model")}</label>
         <select className="field" value={qmodel} onChange={e=>setQmodel(e.target.value)}>
-          {QMODELS.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}
+          {QMODELS.map(m=><option key={m.id} value={m.id}>{tr(m.labelKo,m.labelEn)}</option>)}
         </select></div>
         </>}
       {!isStudentKo&&(
       <div className="selectrow"><label>{tr("🌐 공부 언어","🌐 Study language")} <span className="muted" style={{fontWeight:400}}>{isUS?tr("(미국판에만 적용)","(applies to the US edition only)"):tr("(문제·피드백·설명 언어 + 앱 화면)","(questions, feedback & the whole app)")}</span></label>
         <select className="field" value={lang} onChange={e=>setLang(e.target.value)}>
-          <option value="ko">🇰🇷 한국어</option>
-          <option value="en">🇬🇧 English</option>
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
         </select></div>
       )}
       {!COMPANY_MODE&&<div className="warn">{tr("키는 ","Keys are stored ")}<b>{tr("이 기기 브라우저에만","only in this browser")}</b>{tr(" 저장돼.",".")}
