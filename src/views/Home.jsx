@@ -156,7 +156,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
     <section>
       <div className="hero">
         <div>
-          {nick&&<div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--pri)",marginBottom:4}}>{tr("안녕, ","Hi, ")}{nick}!</div>}
+          {nick&&<div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--pri)",marginBottom:4}}>{tr("안녕, ","Hi, ")}{nick.split(" ")[0]}!</div>}
           {onUnits?(
             <>
               <h2>{tr(<>중·고등 수학,<br/>단원별로 정복하자</>,<>Middle·High School Math,<br/>unit by unit</>)}</h2>

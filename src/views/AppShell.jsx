@@ -141,7 +141,7 @@ function App({edition="general"}){
           opacity:wHide?0:1,transition:"opacity .36s ease",textAlign:"center",padding:24}}>
           <span className="wordmark" style={{fontSize:40,color:"#fff"}}>Provee<span className="wm-dot"/></span>
           <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:27,lineHeight:1.25,marginTop:4}}>
-            {nick?tr("안녕, ","Hi, ")+nick+"!":tr("어서 와!","Welcome!")}
+            {nick?tr("안녕, ","Hi, ")+nick.split(" ")[0]+"!":tr("어서 와!","Welcome!")}
           </div>
           <div style={{fontSize:15,opacity:.95}}>{tr("오늘도 니가 교수님이야 — 같이 공부하자 📚","You're the prof today — let's study 📚")}</div>
           <div style={{fontSize:12.5,opacity:.72,marginTop:20}}>{tr("화면을 누르면 시작","Tap anywhere to start")}</div>
