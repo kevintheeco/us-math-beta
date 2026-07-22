@@ -146,7 +146,7 @@ const CHEERS=[
   ["난 네가 참 자랑스러워","I'm so proud of you"],
   ["너는 하나밖에 없는 걸작품이야 ✨","You're a one-of-a-kind masterpiece ✨"],
   ["나는 너의 앞길을 응원해","I'm cheering for your journey"],
-  ["두려워하거나 걱정하지 마!","Don't be afraid or anxious!"],
+  ["두려워하거나 걱정하지 마!","Don't be afraid!"],
   ["오늘도 담대하게, 화이팅! 🔥","Be bold today — you've got this! 🔥"],
   ["지금 이 노력, 분명히 너를 키우고 있어 🌱","This effort is growing you, for sure 🌱"],
   ["조급해 말고 한 걸음씩 — 넌 잘하고 있어","One step at a time — you're doing great"],

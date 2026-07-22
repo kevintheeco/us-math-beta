@@ -120,7 +120,7 @@ function Study({deck:initial,subjects,onExit}){
   // 두 축: UI 라벨 언어 = 설정(CFG.lang) / AI 출제·채점 내용 언어 = 덱별 override(deck.lang) 우선
   const studyLang=(deck.lang||CFG.lang)==="en"?"en":"ko";   // callAI lang: (내용)
   const T=tr;                                                // UI 라벨 (앱 언어)
-  const GAP_TYPE_EN={"개념누락":"Missing concept","이해얕음":"Room for improvement","핵심비껴감":"Off the point","표현부족":"Unclear wording","갭없음":"No gap"};
+  const GAP_TYPE_EN={"개념누락":"Missing concept","이해얕음":"Room for improvement","핵심비껴감":"Missed the point","표현부족":"Unclear wording","갭없음":"No gap"};
   const gapTypeLabel=(t)=>CFG.lang==="en"?(GAP_TYPE_EN[t]||t):t;
 
   async function retryVariant(){
