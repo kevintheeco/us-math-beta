@@ -237,7 +237,7 @@ ${(""+eq.answer).slice(0,1200)}`:""}
     <section className="wrap">
       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6}}>
         <button className="btn gho sm" onClick={onExit}>{tr("← 목록","← Back")}</button>
-        <div style={{fontFamily:"'Jua',sans-serif",fontSize:17,color:"var(--ink)"}}>🎓 {tr("개념 과외","Tutor")} · {deck.name}</div>
+        <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:17,color:"var(--ink)"}}>🎓 {tr("개념 과외","Tutor")} · {deck.name}</div>
       </div>
       <p className="hint" style={{marginBottom:14}}>{tr("개념을 하나 고르면, 교수님이 처음부터 1:1로 이해시켜줄게. 옆 🧠이해문제로 그 소단원만 풀 수도 있어. 시험은 위 버튼에서 단원을 골라 봐.","Pick a concept for 1:1 tutoring. Use 🧠 for that sub-topic's practice. Build a test from the button above.")}</p>
       {concepts.some(c=>c.u1)&&onExam&&(examOpen?(
@@ -357,7 +357,7 @@ ${(""+eq.answer).slice(0,1200)}`:""}
     <section className="wrap" style={{display:"flex",flexDirection:"column",minHeight:"70vh"}}>
       <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
         <button className="btn gho sm" onClick={()=>{abortRef.current?.abort();setConcept(null);}}>{tr("← 개념","← Concepts")}</button>
-        <div style={{flex:1,fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--ink)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}><MathText text={concept.name} tag="span"/></div>
+        <div style={{flex:1,fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--ink)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}><MathText text={concept.name} tag="span"/></div>
         <button className="btn gho sm" onClick={onExit}>{tr("목록","Home")}</button>
       </div>
 

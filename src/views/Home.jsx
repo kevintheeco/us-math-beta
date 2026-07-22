@@ -80,7 +80,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
         </div>
         {s?(<>
           <div style={{display:"flex",alignItems:"baseline",gap:6,marginBottom:11}}>
-            <span style={{fontFamily:"'Jua',sans-serif",fontSize:18,color:"var(--ink)"}}>{s.total}</span>
+            <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)"}}>{s.total}</span>
             <span style={{fontSize:11,color:"var(--sub)"}}>{tr("개념","concepts")}</span>
             {s.due>0&&<span style={{marginLeft:"auto",fontSize:11,fontWeight:700,color:"var(--pri)"}}>{tr("오늘 복습 ","Due today ")}{s.due}</span>}
           </div>
@@ -132,7 +132,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
           transform:open?"translateY(-5px)":"none",transition:"all .18s ease"}}>
         <span style={{position:"absolute",left:9,top:10,bottom:10,width:2.5,borderRadius:2,
           background:dark?"rgba(255,255,255,.42)":"rgba(34,28,57,.16)"}}/>
-        <span style={{fontFamily:"'Jua',sans-serif",fontSize:15.5,lineHeight:1.35,wordBreak:"keep-all",
+        <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15.5,lineHeight:1.35,wordBreak:"keep-all",
           color:dark?"#fff":"var(--ink)",display:"-webkit-box",WebkitLineClamp:4,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{g.name}</span>
         <span style={{marginTop:"auto",fontSize:11.5,fontWeight:700,
           color:dark?"rgba(255,255,255,.88)":"rgba(34,28,57,.55)"}}>{g.list.length}{tr("개 자료"," items")}{open?" ▾":""}</span>
@@ -156,7 +156,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
     <section>
       <div className="hero">
         <div>
-          {nick&&<div style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--pri)",marginBottom:4}}>{tr("안녕, ","Hi, ")}{nick}! 👋</div>}
+          {nick&&<div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--pri)",marginBottom:4}}>{tr("안녕, ","Hi, ")}{nick}! 👋</div>}
           {onUnits?(
             <>
               <h2>{tr(<>중·고등 수학,<br/>단원별로 정복하자</>,<>Middle·High math,<br/>unit by unit</>)}</h2>
@@ -176,12 +176,12 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:14,marginBottom:14}}>
             <article className="card" onClick={onUnits} style={{cursor:"pointer",padding:"26px 22px",border:"1.5px solid var(--pri)",background:"var(--pri-s)"}}>
               <div style={{fontSize:34}}>📚</div>
-              <div style={{fontFamily:"'Jua',sans-serif",fontSize:18,color:"var(--ink)",margin:"8px 0 5px"}}>{tr("단원별 공부","Study by unit")}</div>
+              <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)",margin:"8px 0 5px"}}>{tr("단원별 공부","Study by unit")}</div>
               <div style={{fontSize:13,color:"var(--sub)",lineHeight:1.6}}>{tr("교과서 목차에서 단원을 고르면 AI 교수님이 바로 과외 시작 — 자료 없어도 OK","Pick units from the curriculum — no material needed")}</div>
             </article>
             <article className="card" onClick={onAdd} style={{cursor:"pointer",padding:"26px 22px",border:"1.5px solid var(--line)"}}>
               <div style={{fontSize:34}}>📎</div>
-              <div style={{fontFamily:"'Jua',sans-serif",fontSize:18,color:"var(--ink)",margin:"8px 0 5px"}}>{tr("학습자료 넣어 공부","Study my material")}</div>
+              <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)",margin:"8px 0 5px"}}>{tr("학습자료 넣어 공부","Study my material")}</div>
               <div style={{fontSize:13,color:"var(--sub)",lineHeight:1.6}}>{tr("학교 프린트·문제집·노트·PDF를 넣으면 핵심을 뽑아 복습시켜줘","Drop in handouts, notes, or PDFs")}</div>
             </article>
           </div>
@@ -189,7 +189,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
             <button className="card" onClick={()=>setOpenLib(v=>!v)}
               style={{width:"100%",textAlign:"left",display:"flex",alignItems:"center",gap:10,padding:"15px 18px",cursor:"pointer",marginBottom:openLib?12:8,border:"1.5px solid var(--line)"}}>
               <span style={{fontSize:20}}>🗂️</span>
-              <span style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--ink)"}}>{tr("내 공부방","My decks")}</span>
+              <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--ink)"}}>{tr("내 공부방","My decks")}</span>
               <span style={{fontSize:12,color:"var(--sub)"}}>{decks.length}{tr("개","")}</span>
               {dueTotal>0&&<span style={{fontSize:12,fontWeight:700,color:"var(--pri)"}}>{tr("오늘 복습 ","Due today ")}{dueTotal}</span>}
               <span style={{marginLeft:"auto",color:"var(--sub)"}}>{openLib?"▾":"▸"}</span>
@@ -211,7 +211,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
       {pickFor&&(
         <div onClick={()=>setPickFor(null)} style={{position:"fixed",inset:0,background:"rgba(34,28,57,.42)",zIndex:60,display:"flex",alignItems:"center",justifyContent:"center",padding:16}}>
           <div onClick={e=>e.stopPropagation()} className="card" style={{maxWidth:360,width:"100%",padding:22,display:"flex",flexDirection:"column",gap:12}}>
-            <div style={{fontFamily:"'Jua',sans-serif",fontSize:16,color:"var(--ink)"}}>{tr("이 자료, 어떻게 공부할래?","How do you want to study this?")}</div>
+            <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:16,color:"var(--ink)"}}>{tr("이 자료, 어떻게 공부할래?","How do you want to study this?")}</div>
             {[["learn","🎓",tr("개념 과외","Tutor"),tr("AI가 처음부터 1:1로 이해시켜주는 플립러닝","AI teaches you 1:1 first")],
               ["explain","🧠",tr("이해·설명형","Explain"),tr("손글씨로 풀고 AI 채점","Write it out, AI grades")],
               ["quiz","📇",tr("암기·퀴즈형","Flashcards"),tr("OX·객관식·단답 즉시채점","Instant OX / choice / short")],

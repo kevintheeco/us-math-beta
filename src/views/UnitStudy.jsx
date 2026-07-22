@@ -122,7 +122,7 @@ function UnitStudy({edition="student",subjects,onSave,onDone,onCancel}){
 
       {levels.map(lv=>(
         <div key={lv.levelId} style={{marginBottom:4}}>
-          <div style={{fontFamily:"'Jua',sans-serif",fontSize:14.5,color:"var(--ink)",margin:"10px 0 8px"}}>{lv.level}</div>
+          <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:14.5,color:"var(--ink)",margin:"10px 0 8px"}}>{lv.level}</div>
           <div style={{display:"flex",flexDirection:"column",gap:8}}>
             {lv.subjects.map(sj=>{
               const nSel=sj.chapters.filter(c=>picked[key(sj.id,c.name)]).length;

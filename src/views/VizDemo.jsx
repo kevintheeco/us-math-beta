@@ -133,7 +133,7 @@ function VizDemo(){
   return (
     <div style={{maxWidth:640,margin:"0 auto",padding:"26px 16px 60px",
       display:"flex",flexDirection:"column",gap:16}}>
-      <h1 style={{fontFamily:"'Jua',sans-serif",fontSize:22,textAlign:"center",margin:0}}>
+      <h1 style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:22,textAlign:"center",margin:0}}>
         벡터 수학 렌더링 데모
       </h1>
       <p style={{textAlign:"center",color:"var(--sub)",fontSize:13,margin:0}}>

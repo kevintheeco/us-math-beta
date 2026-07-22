@@ -164,7 +164,7 @@ function AcademyApp(){
   const linkDialog=linkOpen&&(
     <div onClick={()=>setLinkOpen(false)} style={{position:"fixed",inset:0,background:"rgba(26,36,54,.42)",zIndex:60,display:"flex",alignItems:"center",justifyContent:"center",padding:16}}>
       <div onClick={e=>e.stopPropagation()} className="card" style={{maxWidth:480,width:"100%",padding:22,display:"flex",flexDirection:"column",gap:12}}>
-        <div style={{fontFamily:"'Jua',sans-serif",fontSize:17,color:"var(--ink)"}}>🔗 {tr("홈학습 연동","Home-study link")}</div>
+        <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:17,color:"var(--ink)"}}>🔗 {tr("홈학습 연동","Home-study link")}</div>
         <div style={{fontSize:12.5,color:"var(--sub)",lineHeight:1.7}}>
           {tr("학생이 개인 니가교수 앱(프로필 → 학원 연동)에 학원 코드를 넣으면 여기 나타나요. 가져오면 집에서 공부한 시도·오개념·학습 습관이 그 학생의 성장 인사이트에 합쳐집니다.",
              "Students who enter this academy's code in their personal app appear here.")}
@@ -219,7 +219,7 @@ function AcademyApp(){
           <div key={w.go} className="card" onClick={()=>setView(w.go)}
             style={{padding:"30px 28px",cursor:"pointer",display:"flex",flexDirection:"column",gap:8,minHeight:190}}>
             <div style={{fontSize:46,lineHeight:1}}>{w.e}</div>
-            <div style={{fontFamily:"'Jua',sans-serif",fontSize:21,color:"var(--ink)",display:"flex",alignItems:"center",gap:8}}>
+            <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:21,color:"var(--ink)",display:"flex",alignItems:"center",gap:8}}>
               {w.t}{w.badge&&<span className="chip" style={{background:"var(--pri-s)",color:"var(--pri-d)",fontSize:12}}>{w.badge}</span>}
             </div>
             <p style={{fontSize:13.5,color:"var(--sub)",lineHeight:1.7,margin:0,flex:1}}>{w.d}</p>
@@ -268,7 +268,7 @@ function AcademyApp(){
     <section>
       <div className="card" style={{padding:"22px 24px",maxWidth:680,margin:"0 auto"}}>
         <div className="eyebrow" style={{marginBottom:6}}>{tr("레벨테스트 미리보기","Test preview")}</div>
-        <div style={{fontFamily:"'Jua',sans-serif",fontSize:20,color:"var(--ink)",marginBottom:4}}>{topic.label}</div>
+        <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:20,color:"var(--ink)",marginBottom:4}}>{topic.label}</div>
         <div style={{fontSize:13.5,color:"var(--sub)",marginBottom:16}}>{tr("학생","Student")}: <b style={{color:"var(--ink)"}}>{student||tr("(미입력)","(none)")}</b></div>
         <div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:16}}>
           {topic.units.map((u,i)=>{
@@ -319,7 +319,7 @@ function AcademyApp(){
               return(
               <article key={sub.id} className="card" style={{padding:"4px 6px"}}>
                 <button onClick={()=>setOpenSubj(open?null:sub.id)} style={{width:"100%",display:"flex",alignItems:"center",gap:10,background:"none",border:"none",cursor:"pointer",padding:"12px 12px",fontFamily:"inherit"}}>
-                  <span style={{fontFamily:"'Jua',sans-serif",fontSize:16,color:"var(--ink)",flex:1,textAlign:"left"}}>{sub.name}</span>
+                  <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:16,color:"var(--ink)",flex:1,textAlign:"left"}}>{sub.name}</span>
                   {nSel>0&&<span className="chip" style={{background:"var(--pri)",color:"#fff"}}>{nSel}{tr(" 단원"," units")}</span>}
                   <span style={{color:"var(--sub)",fontSize:13}}>{open?"▲":"▼"}</span>
                 </button>
@@ -340,7 +340,7 @@ function AcademyApp(){
       {/* 선택한 단원 설정 */}
       {pickedList.length>0&&(
         <div className="card" style={{padding:"16px 18px",marginBottom:16}}>
-          <div style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--ink)",marginBottom:10}}>🎯 {tr("선택한 단원","Selected units")} ({pickedList.length})</div>
+          <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--ink)",marginBottom:10}}>🎯 {tr("선택한 단원","Selected units")} ({pickedList.length})</div>
           <div style={{display:"flex",flexDirection:"column",gap:10}}>
             {pickedList.map(([k,v])=>(
               <div key={k} style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",borderBottom:"1px solid var(--line)",paddingBottom:10}}>

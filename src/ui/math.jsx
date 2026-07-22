@@ -123,11 +123,11 @@ function _renderBlocks(seg,nodes,kr,kp){
       continue;
     }
     if(/^###\s/.test(line)){
-      nodes.push(React.createElement("div",{key:k,style:{fontFamily:"'Jua',sans-serif",fontSize:13.5,color:"var(--pri-d)",marginTop:10,marginBottom:2}},..._renderInline(line.slice(4),k)));
+      nodes.push(React.createElement("div",{key:k,style:{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:13.5,color:"var(--pri-d)",marginTop:10,marginBottom:2}},..._renderInline(line.slice(4),k)));
       i++;continue;
     }
     if(/^##\s/.test(line)){
-      nodes.push(React.createElement("div",{key:k,style:{fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--ink)",marginTop:14,marginBottom:5,paddingBottom:4,borderBottom:"1.5px solid var(--line)"}},..._renderInline(line.slice(3),k)));
+      nodes.push(React.createElement("div",{key:k,style:{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--ink)",marginTop:14,marginBottom:5,paddingBottom:4,borderBottom:"1.5px solid var(--line)"}},..._renderInline(line.slice(3),k)));
       i++;continue;
     }
     if(/^---+$/.test(line.trim())){

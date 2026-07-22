@@ -46,7 +46,7 @@ function AcademyDash({students,onInsight,onBack}){
   return(
     <section>
       <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginBottom:14}}>
-        <h2 style={{margin:0,fontFamily:"'Jua',sans-serif",fontSize:21,color:"var(--ink)"}}>📋 {tr("학원 대시보드","Academy dashboard")}</h2>
+        <h2 style={{margin:0,fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:21,color:"var(--ink)"}}>📋 {tr("학원 대시보드","Academy dashboard")}</h2>
         <span style={{fontSize:12.5,color:"var(--sub)"}}>
           {tr("학생 ","students ")}{students.length}{tr("명 · 이번 주 활동 "," · active this week ")}{activeWeek}{tr("명 · 관심 필요 "," · needs attention ")}{needCare.length}{tr("명","")}
         </span>

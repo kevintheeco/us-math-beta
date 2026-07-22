@@ -767,7 +767,7 @@ function Study({deck:initial,subjects,onExit}){
         {phase==="session_done"&&(
           <div className="card qcard" style={{maxWidth:460,margin:"0 auto",textAlign:"center",padding:"26px 22px"}}>
             <Prof size={72}/>
-            <div style={{fontFamily:"'Jua',sans-serif",fontSize:20,color:"var(--ink)",margin:"10px 0 4px"}}>{T("오늘 학습 끝! 수고했어 🎉","Done for today! 🎉")}</div>
+            <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:20,color:"var(--ink)",margin:"10px 0 4px"}}>{T("오늘 학습 끝! 수고했어 🎉","Done for today! 🎉")}</div>
             <div style={{fontSize:13.5,color:"var(--sub)",marginBottom:16}}>{count>0?T("오늘 ","Solved ")+count+T("문제 풀었어. 꾸준함이 실력이야 💪"," today. Consistency wins 💪"):T("다음엔 한 문제라도 풀어보자 💪","Try at least one next time 💪")}</div>
             <div style={{display:"flex",flexDirection:"column",gap:9,textAlign:"left",marginBottom:18}}>
               <RateBar label={T("개념 진행률","Started")} pct={ratePct(s.started,s.total)} tone="pri"/>
@@ -926,7 +926,7 @@ function Study({deck:initial,subjects,onExit}){
                   ):(
                     <div style={{background:"#FFF6E9",border:"1.5px solid #FBD38D",borderRadius:14,padding:"14px 16px"}}>
                       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}>
-                        <div style={{fontFamily:"'Jua',sans-serif",fontSize:11,letterSpacing:".5px",color:"#92620A"}}>{T("보충 질문","Follow-up")}</div>
+                        <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:11,letterSpacing:".5px",color:"#92620A"}}>{T("보충 질문","Follow-up")}</div>
                         {!followupHint&&<button className="btn gho sm" style={{fontSize:11,padding:"3px 10px"}} onClick={handleFollowupHint} disabled={followupHintBusy}>
                           {followupHintBusy?<><span className="spinner" style={{width:10,height:10,borderWidth:1.5,display:"inline-block",verticalAlign:"middle",marginRight:4}}/>{T("힌트 중…","Hint…")}</>:T("💡 힌트 주세요","💡 Hint please")}
                         </button>}
@@ -1197,7 +1197,7 @@ function Study({deck:initial,subjects,onExit}){
                 <div style={{display:"flex",alignItems:"center",gap:12,paddingBottom:10,borderBottom:"1.5px solid var(--line)"}}>
                   <span style={{fontSize:26,lineHeight:1}}>📖</span>
                   <div>
-                    <div style={{fontFamily:"'Jua',sans-serif",fontSize:17,color:"var(--ink)",lineHeight:1.3}}>{T("이 개념 먼저 잡아보자","Let's nail this concept first")}</div>
+                    <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:17,color:"var(--ink)",lineHeight:1.3}}>{T("이 개념 먼저 잡아보자","Let's nail this concept first")}</div>
                     <div style={{fontSize:12,color:"var(--sub)",marginTop:3}}>{concept?.name}</div>
                   </div>
                 </div>
@@ -1208,7 +1208,7 @@ function Study({deck:initial,subjects,onExit}){
                   <>
                     <div style={{position:"relative",borderRadius:16}}>
                       <div style={{background:"var(--pri-s)",border:"1.5px solid #C8C2F0",borderRadius:16,padding:"18px 20px"}}>
-                        <div style={{fontFamily:"'Jua',sans-serif",fontSize:11,letterSpacing:".6px",color:"var(--pri)",marginBottom:12,display:"flex",alignItems:"center",gap:5}}>
+                        <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:11,letterSpacing:".6px",color:"var(--pri)",marginBottom:12,display:"flex",alignItems:"center",gap:5}}>
                           <span style={{width:6,height:6,borderRadius:"50%",background:"var(--pri)",display:"inline-block"}}/>{T("개념 설명","Concept explainer")}
                         </div>
                         <MathText text={dontknow} tag="div" style={{fontSize:14.5,lineHeight:2.1,color:"var(--ink)"}}/>

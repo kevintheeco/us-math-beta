@@ -140,7 +140,7 @@ function KnowledgeMap({onPickUnit=()=>{},scopeUnits,weakUnits}){
     <section style={{paddingBottom:30}}>
       <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginBottom:10}}>
         <div>
-          <div style={{fontFamily:"'Jua',sans-serif",fontSize:20,color:"var(--ink)"}}>🗺️ {scopeSet?tr("이 시험의 개념지도","This exam's concept map"):tr("수학 지식 지도","Math knowledge map")}</div>
+          <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:20,color:"var(--ink)"}}>🗺️ {scopeSet?tr("이 시험의 개념지도","This exam's concept map"):tr("수학 지식 지도","Math knowledge map")}</div>
           <div style={{fontSize:12.5,color:"var(--sub)"}}>{scopeSet?tr("이 시험에 나온 단원만 확대해서 보여줘요.","Zoomed to just this exam's units."):tr("단원을 클릭하면 확대되며 선수·후속 관계가 보여요. 휠로 확대, 드래그로 이동.","Click a unit to zoom into its prerequisites. Wheel to zoom, drag to pan.")}</div>
         </div>
         <div style={{marginLeft:"auto",display:"flex",gap:6}}>
@@ -167,7 +167,7 @@ function KnowledgeMap({onPickUnit=()=>{},scopeUnits,weakUnits}){
           {/* 과목 열 제목 */}
           {MAP.cols.map(c=>(
             <text key={c.name} x={c.x+NODE_W/2} y={c.top-34} textAnchor="middle"
-              style={{fontFamily:"'Jua',sans-serif",fontSize:19,fill:"var(--ink)",opacity:related?0.35:0.85}}>{c.name}</text>
+              style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:19,fill:"var(--ink)",opacity:related?0.35:0.85}}>{c.name}</text>
           ))}
           {/* 선수관계 화살표 */}
           {MAP.edges.map((e,i)=>{
@@ -212,7 +212,7 @@ function KnowledgeMap({onPickUnit=()=>{},scopeUnits,weakUnits}){
             <div style={{display:"flex",alignItems:"flex-start",gap:8}}>
               <div style={{flex:1}}>
                 <div style={{fontSize:11.5,color:"var(--sub)"}}>{selUnit.subjName} · {strandName(selUnit.strand)}</div>
-                <div style={{fontFamily:"'Jua',sans-serif",fontSize:18,color:"var(--ink)",lineHeight:1.3}}>{selUnit.name}</div>
+                <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)",lineHeight:1.3}}>{selUnit.name}</div>
               </div>
               <button className="btn gho xs" onClick={()=>setSel(null)}>✕</button>
             </div>

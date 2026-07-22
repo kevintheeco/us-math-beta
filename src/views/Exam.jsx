@@ -329,7 +329,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
       </div>);
     return(
       <div style={{marginBottom:18}}>
-        <div style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--ink)",marginBottom:8}}>🔬 {T("오류 성격 분석","Error profile")}</div>
+        <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--ink)",marginBottom:8}}>🔬 {T("오류 성격 분석","Error profile")}</div>
         {ep.hasErr&&<div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:advice?6:10}}>{chips}</div>}
         {advice&&<div style={{background:"#FFFBEB",border:"1px solid #FDE68A",borderRadius:10,padding:"9px 13px",fontSize:13,lineHeight:1.6,marginBottom:10}}>💡 {advice}</div>}
         {ep.hasF&&(
@@ -465,7 +465,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
           <div className="card qcard" style={{maxWidth:760,margin:"0 auto"}}>
             {/* 총점 헤더 */}
             <div style={{textAlign:"center",padding:"6px 0 16px",borderBottom:"1px solid var(--line)",marginBottom:16}}>
-              <div style={{fontFamily:"'Jua',sans-serif",fontSize:40,color:pct>=80?"var(--mint)":pct>=60?"var(--gold)":"var(--rose)"}}>{score}<span style={{fontSize:20,color:"var(--sub)"}}> / {maxScore}</span></div>
+              <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:40,color:pct>=80?"var(--mint)":pct>=60?"var(--gold)":"var(--rose)"}}>{score}<span style={{fontSize:20,color:"var(--sub)"}}> / {maxScore}</span></div>
               <div style={{fontSize:14,fontWeight:700,color:"var(--ink)",marginTop:2}}>{pct}% · {pct>=80?T("훌륭해! 🎉","Excellent! 🎉"):pct>=60?T("좋아, 약점만 보강하자 💪","Good — shore up the gaps 💪"):T("여기서부터 키우자 🔁","Let's build from here 🔁")}</div>
             </div>
             {/* 단원별 정답률 요약 */}
@@ -490,7 +490,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
             {/* 총체 분석 */}
             {(analysis||analysisBusy)&&(
               <div style={{marginBottom:16,border:"1.5px solid var(--line)",borderRadius:12,padding:"13px 15px"}}>
-                <div style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--ink)",marginBottom:8}}>🧠 {T("총체 분석","Overall analysis")}</div>
+                <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--ink)",marginBottom:8}}>🧠 {T("총체 분석","Overall analysis")}</div>
                 {analysis?analysisInner():<div style={{color:"var(--sub)",fontSize:13,display:"flex",alignItems:"center",gap:8}}><span className="spinner" style={{width:16,height:16}}/>{T("학생 전체를 보고 심층 분석 작성 중…","Analyzing the whole test…")}</div>}
               </div>
             )}
@@ -551,7 +551,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
           const weakUnits=us.filter(u=>u.weak).map(u=>u.unit);
           return(
           <div className="card qcard" style={{maxWidth:960,margin:"0 auto",padding:"20px 22px"}}>
-            <div style={{fontFamily:"'Jua',sans-serif",fontSize:18,color:"var(--ink)",marginBottom:4}}>🗺️ {T("이 시험이 다룬 개념지도","This exam's concept map")}</div>
+            <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)",marginBottom:4}}>🗺️ {T("이 시험이 다룬 개념지도","This exam's concept map")}</div>
             <p className="hint" style={{marginTop:0,marginBottom:12}}>{T("이 시험에 나온 단원만 확대해서 보여줘요. 붉게 빛나는 카드가 이번에 틀린(또는 부분점수) 단원이에요 — ⬅ 방향으로 눌러가며 어디부터 막혔는지 확인해보세요.","Zoomed to just this exam's units. Red-glowing cards = units you missed — click ⬅ prerequisites to trace the real gap.")}</p>
             <KnowledgeMap scopeUnits={scopeUnits} weakUnits={weakUnits}/>
             <div style={{display:"flex",gap:8,marginTop:4}}>
@@ -583,7 +583,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
             <div style={{display:"flex",flexWrap:"wrap",gap:"10px 24px",marginBottom:16,fontSize:14}}>
               <div><span style={{color:"var(--sub)"}}>{T("학생","Student")}</span> <b>{student||T("학생","Student")}</b></div>
               <div><span style={{color:"var(--sub)"}}>{T("범위","Scope")}</span> <b>{examTitle}</b></div>
-              <div style={{marginLeft:"auto",fontFamily:"'Jua',sans-serif",fontSize:22,color:pct>=80?"var(--mint)":pct>=60?"var(--gold)":"var(--rose)"}}>{score}/{maxScore} <span style={{fontSize:14,color:"var(--sub)"}}>({pct}%)</span></div>
+              <div style={{marginLeft:"auto",fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:22,color:pct>=80?"var(--mint)":pct>=60?"var(--gold)":"var(--rose)"}}>{score}/{maxScore} <span style={{fontSize:14,color:"var(--sub)"}}>({pct}%)</span></div>
             </div>
             {/* 시험 구성: 검증 기출 vs 신규 제작 — 학부모 신뢰 포인트 */}
             {(()=>{const nReal=grades.filter(g=>g&&g.origin==="기출").length;const nMade=grades.filter(g=>g&&g.origin==="제작").length;
@@ -600,7 +600,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
               {analysis?analysisInner():(analysisBusy?<div style={{color:"var(--sub)",fontSize:13}}>{T("심층 분석 작성 중… 곧 표시됩니다.","Analyzing… will appear shortly.")}</div>:summary)}
             </div>
             {/* 단원별 진단 표 */}
-            <div style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--ink)",marginBottom:8}}>📊 {T("단원별 진단","By unit")}</div>
+            <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--ink)",marginBottom:8}}>📊 {T("단원별 진단","By unit")}</div>
             <div style={{overflowX:"auto",marginBottom:18}}>
               <table style={{borderCollapse:"collapse",width:"100%",fontSize:13}}>
                 <thead><tr style={{background:"var(--pri-s)",color:"var(--pri-d)"}}>
@@ -622,7 +622,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
             {/* 오류 성격 분석 (실수 vs 개념 결여 + 능력 요인) */}
             {errProfileView(grades,false)}
             {/* 집중 보완 단원 */}
-            <div style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"#9B1C1C",marginBottom:8}}>🎯 {T("집중 보완이 필요한 단원","Focus units")} ({weakUnits.length})</div>
+            <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"#9B1C1C",marginBottom:8}}>🎯 {T("집중 보완이 필요한 단원","Focus units")} ({weakUnits.length})</div>
             {weakUnits.length?(
               <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:18}}>
                 {weakUnits.map((u,i)=>(
@@ -636,13 +636,13 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
             ):<div style={{color:"var(--sub)",marginBottom:18,fontSize:13}}>{T("이번 평가에서 보완이 시급한 단원은 없습니다. 👏","No urgent weak units this time. 👏")}</div>}
             {/* 강점 단원 */}
             {strongUnits.length>0&&<>
-              <div style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"#065F46",marginBottom:8}}>💪 {T("잘하고 있는 단원","Strong units")} ({strongUnits.length})</div>
+              <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"#065F46",marginBottom:8}}>💪 {T("잘하고 있는 단원","Strong units")} ({strongUnits.length})</div>
               <div style={{display:"flex",flexWrap:"wrap",gap:7,marginBottom:18}}>
                 {strongUnits.map((u,i)=><span key={i} className="chip" style={{background:"#ECFDF3",color:"#065F46",border:"1px solid #A7F3D0"}}><MathText text={u.unit} tag="span"/> {u.rate}%</span>)}
               </div>
             </>}
             {/* 문항별 결과 표 */}
-            <div style={{fontFamily:"'Jua',sans-serif",fontSize:15,color:"var(--ink)",marginBottom:8}}>📊 {T("문항별 결과","By question")}</div>
+            <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--ink)",marginBottom:8}}>📊 {T("문항별 결과","By question")}</div>
             <div style={{overflowX:"auto",marginBottom:18}}>
               <table style={{borderCollapse:"collapse",width:"100%",fontSize:12.5}}>
                 <thead><tr style={{background:"var(--pri-s)",color:"var(--pri-d)"}}>

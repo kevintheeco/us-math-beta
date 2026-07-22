@@ -141,7 +141,7 @@ function App({edition="general"}){
           display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:13,color:"#fff",
           opacity:wHide?0:1,transition:"opacity .36s ease",textAlign:"center",padding:24}}>
           <div style={{background:"#fff",borderRadius:"50%",padding:16,boxShadow:"0 14px 44px rgba(0,0,0,.22)"}}><Prof size={86}/></div>
-          <div style={{fontFamily:"'Jua',sans-serif",fontSize:27,lineHeight:1.25,marginTop:4}}>
+          <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:27,lineHeight:1.25,marginTop:4}}>
             {nick?tr("안녕, ","Hi, ")+nick+"! 👋":tr("어서 와! 👋","Welcome! 👋")}
           </div>
           <div style={{fontSize:15,opacity:.95}}>{tr("오늘도 니가 교수님이야 — 같이 공부하자 📚","You're the prof today — let's study 📚")}</div>
@@ -179,7 +179,7 @@ function App({edition="general"}){
             <div style={{display:"flex",alignItems:"center",gap:12}}>
               {user.photoURL&&<img src={user.photoURL} alt="" style={{width:46,height:46,borderRadius:"50%"}}/>}
               <div style={{minWidth:0}}>
-                <div style={{fontFamily:"'Jua',sans-serif",fontSize:16,color:"var(--ink)"}}>{nick}</div>
+                <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:16,color:"var(--ink)"}}>{nick}</div>
                 <div style={{fontSize:12,color:"var(--sub)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{user.email}</div>
               </div>
             </div>

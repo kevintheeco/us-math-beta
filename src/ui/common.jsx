@@ -54,7 +54,7 @@ function RateBar({label,pct,tone,compact}){
     <div style={{minWidth:62}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:4}}>
         <span style={{fontSize:9.5,color:"var(--sub)"}}>{label}</span>
-        <span style={{fontSize:13,fontWeight:800,color:col,fontFamily:"'Jua',sans-serif"}}>{pct}%</span>
+        <span style={{fontSize:13,fontWeight:800,color:col,fontFamily:"'Inter',sans-serif"}}>{pct}%</span>
       </div>
       <div className="bar" style={{height:5,marginTop:3}}><i style={{width:pct+"%",background:col}}/></div>
     </div>);
@@ -62,7 +62,7 @@ function RateBar({label,pct,tone,compact}){
     <div>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:4}}>
         <span style={{fontSize:11.5,color:"var(--sub)",fontWeight:600}}>{label}</span>
-        <span style={{fontSize:15,fontWeight:800,color:col,fontFamily:"'Jua',sans-serif"}}>{pct}%</span>
+        <span style={{fontSize:15,fontWeight:800,color:col,fontFamily:"'Inter',sans-serif"}}>{pct}%</span>
       </div>
       <div className="bar"><i style={{width:pct+"%",background:col}}/></div>
     </div>);

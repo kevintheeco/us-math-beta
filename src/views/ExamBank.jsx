@@ -507,7 +507,7 @@ function ExamBank({onExit}){
       {items.length===0&&(
         <div className="card" style={{padding:"36px 28px",textAlign:"center"}}>
           <div style={{fontSize:44,marginBottom:8}}>📚</div>
-          <div style={{fontFamily:"'Jua',sans-serif",fontSize:18,color:"var(--ink)",marginBottom:6}}>{tr("아직 은행이 비어 있어요","The bank is empty")}</div>
+          <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)",marginBottom:6}}>{tr("아직 은행이 비어 있어요","The bank is empty")}</div>
           <p style={{fontSize:13.5,color:"var(--sub)",lineHeight:1.7,maxWidth:420,margin:"0 auto 16px"}}>
             {tr("첫 기출 시험지를 올려보세요. 사진 몇 장이면 AI가 문제·정답·해설을 뽑고 단원 태그까지 달아줘요 — 검수만 해주시면 됩니다.","Upload your first exam — AI does the heavy lifting; you verify.")}
           </p>

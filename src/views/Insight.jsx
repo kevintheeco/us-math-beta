@@ -178,7 +178,7 @@ function Insight({onExit,studentName}){
 
   const courseHeads=COURSES.map(c=>(
     <text key={c.id} x={layout.left+c.order*layout.colW} y={26} textAnchor="middle"
-      fontSize="12" fontWeight="800" fill="#5A48E0" fontFamily="'Jua',sans-serif">{c.name}</text>));
+      fontSize="12" fontWeight="800" fill="#5A48E0" fontFamily="'Inter',sans-serif">{c.name}</text>));
 
   /* ── 요인 레이더 ── */
   function Radar(){
@@ -227,7 +227,7 @@ function Insight({onExit,studentName}){
   return(
     <section>
       <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginBottom:14}}>
-        <h2 style={{margin:0,fontFamily:"'Jua',sans-serif",fontSize:22,color:"var(--ink)"}}>{tr("📊 성장 인사이트","📊 Growth insight")}{studentName?" · "+studentName:""}</h2>
+        <h2 style={{margin:0,fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:22,color:"var(--ink)"}}>{tr("📊 성장 인사이트","📊 Growth insight")}{studentName?" · "+studentName:""}</h2>
         <span style={{fontSize:12,color:"var(--sub)"}}>
           {tr("시도 ","attempts ")}{attempts.length}{tr("회 · 측정 단원 "," · units measured ")}{measuredN}
         </span>
@@ -243,7 +243,7 @@ function Insight({onExit,studentName}){
       {attempts.length===0?(
         <div className="card" style={{padding:"28px 26px",textAlign:"center",lineHeight:1.8}}>
           <div style={{fontSize:34}}>🌱</div>
-          <div style={{fontFamily:"'Jua',sans-serif",fontSize:17,color:"var(--ink)",marginTop:4}}>{tr("아직 분석할 기록이 없어","No data to analyze yet")}</div>
+          <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:17,color:"var(--ink)",marginTop:4}}>{tr("아직 분석할 기록이 없어","No data to analyze yet")}</div>
           <div style={{fontSize:13.5,color:"var(--sub)",maxWidth:520,margin:"6px auto 0"}}>
             {tr("공부(손글씨 채점)·퀴즈·시험을 볼 때마다 모든 시도가 자동으로 쌓여, 단원별 숙련도와 5가지 능력 요인의 성장이 여기 나타나. 위의 ✨ 데모 미리보기로 어떤 모습인지 볼 수 있어.",
                "Every graded attempt (study, quiz, exam) accumulates here into per-unit mastery and 5-factor growth. Try the ✨ demo preview above.")}
@@ -273,7 +273,7 @@ function Insight({onExit,studentName}){
           {selNode&&(
             <div className="card" style={{padding:"18px 20px",marginTop:14}}>
               <div style={{display:"flex",alignItems:"baseline",gap:10,flexWrap:"wrap"}}>
-                <div style={{fontFamily:"'Jua',sans-serif",fontSize:18,color:"var(--ink)"}}>
+                <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)"}}>
                   {courseOf(sel)?.name} · {selNode.name}
                 </div>
                 <span className="subj-badge" style={{background:(strandOf(sel)?.color||"#888")+"22",color:strandOf(sel)?.color}}>{strandOf(sel)?.name}</span>
@@ -357,7 +357,7 @@ function Insight({onExit,studentName}){
               <div className="eyebrow" style={{marginBottom:8}}>{tr("우선 보강 순위 — (1−숙련도) × 후속 영향","Priority queue — (1−mastery) × downstream impact")}</div>
               {weakList.map((x,i)=>(
                 <div key={x.id} onClick={()=>{setTab("graph");pick(x.id);}} style={{display:"flex",alignItems:"center",gap:10,padding:"7px 8px",borderRadius:10,cursor:"pointer"}}>
-                  <span style={{fontFamily:"'Jua',sans-serif",color:"var(--pri)",width:22}}>{i+1}</span>
+                  <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,color:"var(--pri)",width:22}}>{i+1}</span>
                   <b style={{fontSize:13.5}}>{courseOf(x.id)?.name} · {nodeById(x.id).name}</b>
                   <span style={{fontSize:12,color:mColor(x.st.m),fontWeight:800}}>{pct(x.st.m)}</span>
                   <span style={{fontSize:11.5,color:"var(--sub)",marginLeft:"auto"}}>{tr("후속 ","+")}{x.impact}{tr("개 단원 영향"," units affected")}</span>
@@ -380,7 +380,7 @@ function Insight({onExit,studentName}){
                     <div style={{display:"flex",alignItems:"baseline",gap:8}}>
                       <b style={{color:f.color,fontSize:14}}>{f.name}</b>
                       <span style={{fontSize:11,color:"var(--sub)"}}>{f.en}</span>
-                      <span style={{marginLeft:"auto",fontFamily:"'Jua',sans-serif",fontSize:19,color:f.color}}>{pct(s.cur)}</span>
+                      <span style={{marginLeft:"auto",fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:19,color:f.color}}>{pct(s.cur)}</span>
                       {s.delta!=null&&<span style={{fontSize:12,fontWeight:800,color:s.delta>=0?"#1E9E5A":"#D9534F"}}>{(s.delta>=0?"▲":"▼")+Math.abs(Math.round(s.delta*100))}p</span>}
                     </div>
                     <div style={{fontSize:12,color:"var(--sub)",marginTop:3}}>{f.desc}</div>
@@ -439,7 +439,7 @@ function Insight({onExit,studentName}){
                       <div key={i} style={{marginBottom:7}}>
                         <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline"}}>
                           <span style={{fontSize:11.5,color:"var(--sub)",fontWeight:600}}>{r.l}</span>
-                          <b style={{color:r.col,fontSize:14,fontFamily:"'Jua',sans-serif"}}>{r.txt!==undefined?r.txt:(r.v==null?"—":Math.round(r.v*100)+"%")}</b>
+                          <b style={{color:r.col,fontSize:14,fontFamily:"'Inter',sans-serif",fontWeight:700}}>{r.txt!==undefined?r.txt:(r.v==null?"—":Math.round(r.v*100)+"%")}</b>
                         </div>
                         {r.v!=null&&<div className="bar" style={{height:5,marginTop:2}}><i style={{width:Math.round(Math.max(0,Math.min(1,r.v))*100)+"%",background:r.col}}/></div>}
                         {r.sub?<div style={{fontSize:10,color:"var(--sub)",marginTop:1}}>{r.sub}</div>:null}
@@ -477,7 +477,7 @@ function Insight({onExit,studentName}){
                    "Mastery here is an online Rasch (1PL) estimate. Before every attempt the engine predicts P(correct) and audits itself against reality.")}
               </div>
               <div style={{display:"flex",gap:16,flexWrap:"wrap",alignItems:"baseline",marginBottom:10}}>
-                <span style={{fontFamily:"'Jua',sans-serif",fontSize:22,color:"var(--pri)"}}>{calib.brier!=null?calib.brier.toFixed(3):"—"}</span>
+                <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:22,color:"var(--pri)"}}>{calib.brier!=null?calib.brier.toFixed(3):"—"}</span>
                 <span style={{fontSize:12,color:"var(--sub)"}}>{tr("Brier 점수 (0=완벽 예측, 0.25=동전 던지기) · 예측 "+calib.n+"회","Brier score (0=perfect, .25=coin flip) · "+calib.n+" predictions")}</span>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:10}}>
