@@ -357,7 +357,7 @@ function Insight({onExit,studentName}){
               <div className="eyebrow" style={{marginBottom:8}}>{tr("우선 보강 순위 — (1−숙련도) × 후속 영향","Priority queue — (1−mastery) × downstream impact")}</div>
               {weakList.map((x,i)=>(
                 <div key={x.id} onClick={()=>{setTab("graph");pick(x.id);}} style={{display:"flex",alignItems:"center",gap:10,padding:"7px 8px",borderRadius:10,cursor:"pointer"}}>
-                  <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,color:"var(--pri)",width:22}}>{i+1}</span>
+                  <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,color:"var(--pri-d)",width:22}}>{i+1}</span>
                   <b style={{fontSize:13.5}}>{courseOf(x.id)?.name} · {nodeById(x.id).name}</b>
                   <span style={{fontSize:12,color:mColor(x.st.m),fontWeight:800}}>{pct(x.st.m)}</span>
                   <span style={{fontSize:11.5,color:"var(--sub)",marginLeft:"auto"}}>{tr("후속 ","+")}{x.impact}{tr("개 단원 영향"," units affected")}</span>
@@ -477,14 +477,14 @@ function Insight({onExit,studentName}){
                    "Mastery here is an online Rasch (1PL) estimate. Before every attempt the engine predicts P(correct) and audits itself against reality.")}
               </div>
               <div style={{display:"flex",gap:16,flexWrap:"wrap",alignItems:"baseline",marginBottom:10}}>
-                <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:22,color:"var(--pri)"}}>{calib.brier!=null?calib.brier.toFixed(3):"—"}</span>
+                <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:22,color:"var(--pri-d)"}}>{calib.brier!=null?calib.brier.toFixed(3):"—"}</span>
                 <span style={{fontSize:12,color:"var(--sub)"}}>{tr("Brier 점수 (0=완벽 예측, 0.25=동전 던지기) · 예측 "+calib.n+"회","Brier score (0=perfect, .25=coin flip) · "+calib.n+" predictions")}</span>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:10}}>
                 {calib.buckets.map((b,i)=>b.n<3?null:(
                   <div key={i} style={{background:"var(--bg)",borderRadius:10,padding:"8px 11px"}}>
                     <div style={{fontSize:10.5,fontWeight:700,color:"var(--sub)",marginBottom:5}}>{tr("예측 ","pred ")+(i*20)+"~"+((i+1)*20)+"% · "+b.n+tr("회","x")}</div>
-                    {[[tr("예측","pred"),b.p,"#B7B1D6"],[tr("실제","actual"),b.s,"var(--pri)"]].map(([lbl,v,col])=>(
+                    {[[tr("예측","pred"),b.p,"#B7B1D6"],[tr("실제","actual"),b.s,"var(--pri-d)"]].map(([lbl,v,col])=>(
                       <div key={lbl} style={{display:"flex",alignItems:"center",gap:6,marginBottom:3}}>
                         <span style={{fontSize:10,color:"var(--sub)",width:26}}>{lbl}</span>
                         <div className="bar" style={{height:6,flex:1}}><i style={{width:Math.round((v||0)*100)+"%",background:col}}/></div>

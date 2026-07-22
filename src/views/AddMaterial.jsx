@@ -254,10 +254,10 @@ function AddMaterial({edition="general",subjects,onSave,onDone,onCancel}){
 
       {/* 기출/족보 토글 */}
       <label style={{display:"flex",alignItems:"center",gap:11,padding:"12px 15px",cursor:busy?"default":"pointer",
-        border:"1.5px solid "+(isExam?"var(--pri)":"var(--line)"),borderRadius:14,
+        border:"1.5px solid "+(isExam?"var(--pri-d)":"var(--line)"),borderRadius:14,
         background:isExam?"var(--pri-s)":"#FBFAFF",transition:"all .2s"}}>
         <input type="checkbox" checked={isExam} disabled={busy} onChange={e=>setIsExam(e.target.checked)}
-          style={{width:18,height:18,accentColor:"var(--pri)",flexShrink:0}}/>
+          style={{width:18,height:18,accentColor:"var(--pri-d)",flexShrink:0}}/>
         <div style={{minWidth:0}}>
           <div style={{fontSize:13.5,fontWeight:700,color:isExam?"var(--pri-d)":"var(--ink)"}}>{tr("📑 기출문제·족보예요","📑 These are past exam questions")}</div>
           <div style={{fontSize:11.5,color:"var(--sub)",marginTop:2,lineHeight:1.5}}>{tr("실제 문제를 뽑아서 그대로 풀고, 변형·심화문제까지 자동으로 만들어줘","I'll pull the real questions, drill them, and auto-make variants & harder ones")}</div>
@@ -266,10 +266,10 @@ function AddMaterial({edition="general",subjects,onSave,onDone,onCancel}){
 
       {/* 책(교재) 모드 토글 */}
       <label style={{display:"flex",alignItems:"center",gap:11,padding:"12px 15px",cursor:busy?"default":"pointer",
-        border:"1.5px solid "+(isBook?"var(--pri)":"var(--line)"),borderRadius:14,
+        border:"1.5px solid "+(isBook?"var(--pri-d)":"var(--line)"),borderRadius:14,
         background:isBook?"var(--pri-s)":"#FBFAFF",transition:"all .2s"}}>
         <input type="checkbox" checked={isBook} disabled={busy} onChange={e=>setIsBook(e.target.checked)}
-          style={{width:18,height:18,accentColor:"var(--pri)",flexShrink:0}}/>
+          style={{width:18,height:18,accentColor:"var(--pri-d)",flexShrink:0}}/>
         <div style={{minWidth:0}}>
           <div style={{fontSize:13.5,fontWeight:700,color:isBook?"var(--pri-d)":"var(--ink)"}}>{tr("📚 전공책·교재 통째로예요 (긴 PDF)","📚 Whole textbook (long PDF)")}</div>
           <div style={{fontSize:11.5,color:"var(--sub)",marginTop:2,lineHeight:1.5}}>{tr("긴 PDF를 페이지별로 나눠 읽고 대단원·중단원·소단원 목차로 정리해 개념마다 1:1 과외해줘 (분석에 몇 분 걸려)","I split a long PDF, build a chapter→section→topic outline, and tutor each topic 1:1 (takes a few min)")}</div>
@@ -285,7 +285,7 @@ function AddMaterial({edition="general",subjects,onSave,onDone,onCancel}){
             ["quiz","📇",tr("암기·퀴즈형","Quiz"),tr("OX·객관식·단답 카드","OX · MC · short cards")]].map(([val,emo,lbl,desc])=>(
             <button key={val} type="button" disabled={busy} onClick={()=>setStudyType(val)}
               style={{flex:1,padding:"10px 8px",cursor:busy?"default":"pointer",textAlign:"center",
-                border:"1.5px solid "+(studyType===val?"var(--pri)":"var(--line)"),borderRadius:14,
+                border:"1.5px solid "+(studyType===val?"var(--pri-d)":"var(--line)"),borderRadius:14,
                 background:studyType===val?"var(--pri-s)":"#FBFAFF",transition:"all .2s"}}>
               <div style={{fontSize:18}}>{emo}</div>
               <div style={{fontSize:12.5,fontWeight:700,color:studyType===val?"var(--pri-d)":"var(--ink)",marginTop:2}}>{lbl}</div>
@@ -317,15 +317,15 @@ function AddMaterial({edition="general",subjects,onSave,onDone,onCancel}){
       {err&&<div className="err">{err}</div>}
       {busy&&(
         <div style={{position:"sticky",bottom:0,zIndex:10,background:"var(--card)",
-          border:"2px solid var(--pri)",borderRadius:14,padding:"14px 16px",
+          border:"2px solid var(--pri-d)",borderRadius:14,padding:"14px 16px",
           boxShadow:"0 4px 24px rgba(108,92,231,.18)",display:"flex",flexDirection:"column",gap:8}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
             <span style={{fontSize:13,fontWeight:600,color:progress===100?"var(--mint)":"var(--pri-d)"}}>{busyMsg||tr("처리 중…","Working…")}</span>
             <span style={{fontSize:15,fontWeight:700,color:progress===100?"var(--mint)":"var(--pri-d)"}}>{progress}%</span>
           </div>
-          <div style={{height:12,borderRadius:8,background:"#F0EDFA",overflow:"hidden"}}>
+          <div style={{height:12,borderRadius:8,background:"#EFEBDA",overflow:"hidden"}}>
             <div style={{height:"100%",borderRadius:8,
-              background:progress===100?"var(--mint)":"linear-gradient(90deg,var(--pri),var(--mint))",
+              background:progress===100?"var(--mint)":"linear-gradient(90deg,var(--pri-d),var(--mint))",
               width:progress+"%",transition:"width .5s ease"}}/>
           </div>
           {progress===100

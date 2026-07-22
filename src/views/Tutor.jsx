@@ -241,7 +241,7 @@ ${(""+eq.answer).slice(0,1200)}`:""}
       </div>
       <p className="hint" style={{marginBottom:14}}>{tr("개념을 하나 고르면, 교수님이 처음부터 1:1로 이해시켜줄게. 옆 🧠이해문제로 그 소단원만 풀 수도 있어. 시험은 위 버튼에서 단원을 골라 봐.","Pick a concept for 1:1 tutoring. Use 🧠 for that sub-topic's practice. Build a test from the button above.")}</p>
       {concepts.some(c=>c.u1)&&onExam&&(examOpen?(
-        <div style={{border:"1.5px solid var(--pri)",borderRadius:14,padding:"14px 15px",marginBottom:12,background:"#FBFAFF",display:"flex",flexDirection:"column",gap:10}}>
+        <div style={{border:"1.5px solid var(--pri-d)",borderRadius:14,padding:"14px 15px",marginBottom:12,background:"#FBFAFF",display:"flex",flexDirection:"column",gap:10}}>
           <div style={{fontWeight:800,color:"var(--pri-d)",fontSize:14}}>📝 {tr("시험 만들기","Build a test")}</div>
           <div style={{fontSize:12,color:"var(--sub)"}}>{tr("출제할 단원을 골라줘 (안 고르면 전체 범위)","Pick units to test (none = whole book)")}</div>
           <div style={{display:"flex",flexDirection:"column",gap:6,maxHeight:240,overflowY:"auto"}}>
@@ -249,7 +249,7 @@ ${(""+eq.answer).slice(0,1200)}`:""}
               const cnt=concepts.filter(c=>(c.u1||"본문")===u1).length;
               return(
                 <label key={u1} style={{display:"flex",alignItems:"center",gap:9,padding:"8px 10px",border:"1px solid var(--line)",borderRadius:10,cursor:"pointer",background:examSel[u1]?"var(--pri-s)":"#fff"}}>
-                  <input type="checkbox" checked={!!examSel[u1]} onChange={e=>setExamSel(s=>({...s,[u1]:e.target.checked}))} style={{width:16,height:16,accentColor:"var(--pri)",flexShrink:0}}/>
+                  <input type="checkbox" checked={!!examSel[u1]} onChange={e=>setExamSel(s=>({...s,[u1]:e.target.checked}))} style={{width:16,height:16,accentColor:"var(--pri-d)",flexShrink:0}}/>
                   <span style={{flex:1,minWidth:0,fontSize:13,fontWeight:600}}><MathText text={u1} tag="span"/></span>
                   <span style={{fontSize:11,color:"var(--sub)",flexShrink:0}}>{cnt}{tr("개","")}</span>
                 </label>
@@ -268,10 +268,10 @@ ${(""+eq.answer).slice(0,1200)}`:""}
           </div>
         </div>
       ):(
-        <button className="btn gho" onClick={()=>setExamOpen(true)} style={{marginBottom:12,borderColor:"var(--pri)",color:"var(--pri-d)",fontWeight:700}}>📝 {tr("시험 보기 — 단원 골라 출제","Take a test — pick units")}</button>
+        <button className="btn gho" onClick={()=>setExamOpen(true)} style={{marginBottom:12,borderColor:"var(--pri-d)",color:"var(--pri-d)",fontWeight:700}}>📝 {tr("시험 보기 — 단원 골라 출제","Take a test — pick units")}</button>
       ))}
       {deck.isExam&&Array.isArray(deck.examQuestions)&&deck.examQuestions.length>0&&(
-        <div style={{border:"1.5px solid var(--pri)",borderRadius:14,padding:"13px 14px",marginBottom:12,background:"var(--pri-s)"}}>
+        <div style={{border:"1.5px solid var(--pri-d)",borderRadius:14,padding:"13px 14px",marginBottom:12,background:"var(--pri-s)"}}>
           <div style={{fontWeight:800,color:"var(--pri-d)",fontSize:14,marginBottom:4}}>🧑‍🏫 {tr("문제 과외 — 가져온 문제로 바로 배우기","Problem tutoring — learn from your own problems")}</div>
           <div style={{fontSize:12,color:"var(--sub)",marginBottom:9}}>{tr("문제를 고르면 교수님이 이 문제를 풀기 위한 조건·개념·구조부터 잡아주고, 한 단계씩 직접 풀게 이끌어줘.","Pick a problem — the prof breaks down its conditions, concepts and structure, then guides you step by step.")}</div>
           <div style={{display:"flex",flexDirection:"column",gap:7,maxHeight:280,overflowY:"auto"}}>
@@ -300,7 +300,7 @@ ${(""+eq.answer).slice(0,1200)}`:""}
                 {c.taughtAt&&<span style={{fontSize:11,color:"var(--sub)",flexShrink:0}}>{tr("배웠어","learned")}</span>}
               </button>
               {onPractice&&<button title={tr("이해 문제 풀이","Practice — understanding")} onClick={()=>onPractice(c.id,"explain")}
-                style={{flexShrink:0,padding:"0 12px",fontSize:12.5,fontWeight:700,cursor:"pointer",border:"1.5px solid var(--pri)",color:"var(--pri-d)",borderRadius:11,background:"var(--pri-s)",whiteSpace:"nowrap"}}>🧠 {tr("이해문제","Practice")}</button>}
+                style={{flexShrink:0,padding:"0 12px",fontSize:12.5,fontWeight:700,cursor:"pointer",border:"1.5px solid var(--pri-d)",color:"var(--pri-d)",borderRadius:11,background:"var(--pri-s)",whiteSpace:"nowrap"}}>🧠 {tr("이해문제","Practice")}</button>}
             </div>
           );
           if(!concepts.some(c=>c.u1))return concepts.map(leaf);   // 일반 덱: 평탄 목록
@@ -365,19 +365,19 @@ ${(""+eq.answer).slice(0,1200)}`:""}
         {shown.map((t,i)=>(
           t.role==="assistant"?(
             (hidePeek&&i===lastAiIdx)?(
-            <div key={i} style={{alignSelf:"flex-start",maxWidth:"92%",background:"#fff",border:"1.5px dashed var(--pri)",borderRadius:"4px 16px 16px 16px",padding:"16px 15px",textAlign:"center"}}>
+            <div key={i} style={{alignSelf:"flex-start",maxWidth:"92%",background:"#fff",border:"1.5px dashed var(--pri-d)",borderRadius:"4px 16px 16px 16px",padding:"16px 15px",textAlign:"center"}}>
               <div style={{fontSize:26,marginBottom:4}}>🙈</div>
               <div style={{fontSize:12.5,color:"var(--sub)",marginBottom:9,lineHeight:1.5}}>{tr("교수님 설명을 가렸어.\n안 보고 먼저 손으로 적어봐!","Hidden — write from memory first!")}</div>
               <button className="btn gho sm" onClick={()=>setHidePeek(false)}>{tr("👀 펼쳐보기","👀 Reveal")}</button>
             </div>
             ):(
             <div key={i} style={{alignSelf:"flex-start",maxWidth:"92%",background:"#fff",border:"1.5px solid var(--line)",borderRadius:"4px 16px 16px 16px",padding:"12px 15px"}}>
-              <div style={{fontSize:11,color:"var(--pri)",fontWeight:700,marginBottom:3}}>🎓 {tr("교수님","Tutor")}</div>
+              <div style={{fontSize:11,color:"var(--pri-d)",fontWeight:700,marginBottom:3}}>🎓 {tr("교수님","Tutor")}</div>
               <MathText text={t.content}/>
             </div>
             )
           ):(
-            <div key={i} style={{alignSelf:"flex-end",maxWidth:"88%",background:"var(--pri-s)",border:"1.5px solid var(--pri)",borderRadius:"16px 4px 16px 16px",padding:"10px 14px"}}>
+            <div key={i} style={{alignSelf:"flex-end",maxWidth:"88%",background:"var(--pri-s)",border:"1.5px solid var(--pri-d)",borderRadius:"16px 4px 16px 16px",padding:"10px 14px"}}>
               {t.img?<img src={"data:image/png;base64,"+t.img} alt="손글씨" style={{maxWidth:"100%",borderRadius:8,display:"block"}}/>
                 :<MathText text={String(t.display||t.content||"")} style={{color:"var(--ink)",lineHeight:1.6}}/>}
             </div>
@@ -385,7 +385,7 @@ ${(""+eq.answer).slice(0,1200)}`:""}
         ))}
         {busy&&stream&&(
           <div style={{alignSelf:"flex-start",maxWidth:"92%",background:"#fff",border:"1.5px solid var(--line)",borderRadius:"4px 16px 16px 16px",padding:"12px 15px"}}>
-            <div style={{fontSize:11,color:"var(--pri)",fontWeight:700,marginBottom:3}}>🎓 {tr("교수님","Tutor")}</div>
+            <div style={{fontSize:11,color:"var(--pri-d)",fontWeight:700,marginBottom:3}}>🎓 {tr("교수님","Tutor")}</div>
             <MathText text={stream}/><span style={{opacity:.5}}>▍</span>
           </div>
         )}
@@ -424,7 +424,7 @@ ${(""+eq.answer).slice(0,1200)}`:""}
             <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
               {options.map((o,i)=>(
                 <button key={i} className="btn gho sm" disabled={busy} onClick={()=>sendOption(o)}
-                  style={{borderColor:"var(--pri)",color:"var(--pri-d)",background:"var(--pri-s)"}}>
+                  style={{borderColor:"var(--pri-d)",color:"var(--pri-d)",background:"var(--pri-s)"}}>
                   <MathText text={o} tag="span"/>
                 </button>
               ))}

@@ -82,7 +82,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
           <div style={{display:"flex",alignItems:"baseline",gap:6,marginBottom:11}}>
             <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)"}}>{s.total}</span>
             <span style={{fontSize:11,color:"var(--sub)"}}>{tr("개념","concepts")}</span>
-            {s.due>0&&<span style={{marginLeft:"auto",fontSize:11,fontWeight:700,color:"var(--pri)"}}>{tr("오늘 복습 ","Due today ")}{s.due}</span>}
+            {s.due>0&&<span style={{marginLeft:"auto",fontSize:11,fontWeight:700,color:"var(--pri-d)"}}>{tr("오늘 복습 ","Due today ")}{s.due}</span>}
           </div>
           <div style={{display:"flex",flexDirection:"column",gap:10}}>
             <RateBar label={tr("개념 진행률","Started")} pct={ratePct(s.started,s.total)} tone="pri"/>
@@ -156,7 +156,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
     <section>
       <div className="hero">
         <div>
-          {nick&&<div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--pri)",marginBottom:4}}>{tr("안녕, ","Hi, ")}{nick.split(" ")[0]}!</div>}
+          {nick&&<div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--pri-d)",marginBottom:4}}>{tr("안녕, ","Hi, ")}{nick.split(" ")[0]}!</div>}
           {onUnits?(
             <>
               <h2>{tr(<>중·고등 수학,<br/>단원별로 정복하자</>,<>Middle·High School Math,<br/>unit by unit</>)}</h2>
@@ -174,7 +174,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
         <>
           {/* 학생용 홈 = 위젯 2개가 전부 (대표 지시 2026-07-16). 덱 나열은 아래 '내 공부방' 서랍으로 */}
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:14,marginBottom:14}}>
-            <article className="card" onClick={onUnits} style={{cursor:"pointer",padding:"26px 22px",border:"1.5px solid var(--pri)",background:"var(--pri-s)"}}>
+            <article className="card" onClick={onUnits} style={{cursor:"pointer",padding:"26px 22px",border:"1.5px solid var(--pri-d)",background:"var(--pri-s)"}}>
               <div style={{fontSize:34}}>📚</div>
               <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:18,color:"var(--ink)",margin:"8px 0 5px"}}>{tr("단원별 공부","Study by unit")}</div>
               <div style={{fontSize:13,color:"var(--sub)",lineHeight:1.6}}>{tr("교과서 목차에서 단원을 고르면 AI 교수님이 바로 과외 시작 — 자료 없어도 OK","Pick units from the curriculum — no material needed")}</div>
@@ -191,7 +191,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
               <span style={{fontSize:20}}>🗂️</span>
               <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:15,color:"var(--ink)"}}>{tr("내 공부방","My decks")}</span>
               <span style={{fontSize:12,color:"var(--sub)"}}>{decks.length}{tr("개","")}</span>
-              {dueTotal>0&&<span style={{fontSize:12,fontWeight:700,color:"var(--pri)"}}>{tr("오늘 복습 ","Due today ")}{dueTotal}</span>}
+              {dueTotal>0&&<span style={{fontSize:12,fontWeight:700,color:"var(--pri-d)"}}>{tr("오늘 복습 ","Due today ")}{dueTotal}</span>}
               <span style={{marginLeft:"auto",color:"var(--sub)"}}>{openLib?"▾":"▸"}</span>
             </button>
           )}
@@ -220,7 +220,7 @@ function Home({decks,subjects,onAdd,onUnits,onOpen,onNotes,onChanged,nick,onInsi
               return(
                 <button key={val} className="card" onClick={()=>{const id=pickFor.id;if(val!=="exam"&&val!=="learn"&&val!==pickFor.def)setMode(id,val);setPickFor(null);onOpen(id,val);}}
                   style={{textAlign:"left",padding:"14px 16px",cursor:"pointer",
-                    border:"1.5px solid "+(cur?"var(--pri)":"var(--line)"),background:cur?"var(--pri-s)":"#FBFAFF"}}>
+                    border:"1.5px solid "+(cur?"var(--pri-d)":"var(--line)"),background:cur?"var(--pri-s)":"#FBFAFF"}}>
                   <div style={{fontWeight:800,color:"var(--ink)"}}>{emo} {lbl}{cur?tr(" · 기본"," · default"):""}</div>
                   <div style={{fontSize:12.5,color:"var(--sub)",marginTop:3}}>{desc}</div>
                 </button>);

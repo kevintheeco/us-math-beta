@@ -169,7 +169,7 @@ function ItemEditor({item,units,onChange,onRemove}){
           ⚠️ {tr("그림 필수 문항인데 그림이 없어요 — 첨부 전까지는 출제 후보에서 제외됩니다.","Figure required but missing — excluded from exams until attached.")}
         </div>)}
       {vecDraft&&(   /* AI 벡터 초안: 원본과 나란히 놓고 사람이 승인/거절 */
-        <div style={{border:"1.5px solid var(--pri)",borderRadius:12,padding:12,display:"flex",flexDirection:"column",gap:8,background:"var(--pri-s)"}}>
+        <div style={{border:"1.5px solid var(--pri-d)",borderRadius:12,padding:12,display:"flex",flexDirection:"column",gap:8,background:"var(--pri-s)"}}>
           <b style={{fontSize:13,color:"var(--pri-d)"}}>🧭 {tr("AI 벡터 초안 — 원본 그림과 비교해서 승인해줘","AI vector draft — compare & approve")}</b>
           <div style={{display:"flex",gap:12,flexWrap:"wrap",alignItems:"flex-start"}}>
             <img src={item.figure} alt="" style={{maxWidth:240,maxHeight:180,border:"1px solid var(--line)",borderRadius:8,background:"#fff"}}/>
@@ -430,7 +430,7 @@ function ExamBank({onExit}){
           <div style={{display:"flex",gap:8}}>
             {[["기출",tr("📜 기출 (학교·공식 시험)","📜 Past exam")],["문제집",tr("📗 문제집 (시판 교재)","📗 Workbook")]].map(([v,l])=>(
               <button key={v} className="btn sm" onClick={()=>setCorpus(v)}
-                style={{border:"1.5px solid "+(corpus===v?"var(--pri)":"var(--line)"),background:corpus===v?"var(--pri-s)":"#fff",color:corpus===v?"var(--pri-d)":"var(--ink)",fontWeight:corpus===v?700:500}}>
+                style={{border:"1.5px solid "+(corpus===v?"var(--pri-d)":"var(--line)"),background:corpus===v?"var(--pri-s)":"#fff",color:corpus===v?"var(--pri-d)":"var(--ink)",fontWeight:corpus===v?700:500}}>
                 {corpus===v?"✓ ":""}{l}
               </button>))}
           </div>

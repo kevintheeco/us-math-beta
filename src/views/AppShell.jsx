@@ -136,10 +136,10 @@ function App({edition="general"}){
     <>
       {!welcomed&&(
         <div onClick={dismissWelcome} style={{position:"fixed",inset:0,zIndex:200,cursor:"pointer",
-          background:"linear-gradient(160deg,#6C5CE7 0%,#8B7BF0 60%,#A29BFE 100%)",
-          display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:13,color:"#fff",
+          background:"linear-gradient(160deg,#F5F4E9 0%,#EDE9D3 60%,#E3DEC0 100%)",
+          display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:13,color:"var(--ink)",
           opacity:wHide?0:1,transition:"opacity .36s ease",textAlign:"center",padding:24}}>
-          <span className="wordmark" style={{fontSize:40,color:"#fff"}}>Provee<span className="wm-dot"/></span>
+          <span className="wordmark" style={{fontSize:40}}>Provee<span className="wm-dot"/></span>
           <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:27,lineHeight:1.25,marginTop:4}}>
             {nick?tr("안녕, ","Hi, ")+nick.split(" ")[0]+"!":tr("어서 와!","Welcome!")}
           </div>

@@ -139,7 +139,7 @@ function AcademyApp(){
             return(
               <span key={s.id} onClick={()=>selectStudent(s)}
                 style={{display:"inline-flex",alignItems:"center",gap:5,padding:"7px 11px",borderRadius:11,cursor:"pointer",fontSize:13,fontWeight:on?800:600,
-                  border:"1.5px solid "+(on?"var(--pri)":"var(--line)"),background:on?"var(--pri-s)":"#fff",color:on?"var(--pri-d)":"var(--ink)"}}>
+                  border:"1.5px solid "+(on?"var(--pri-d)":"var(--line)"),background:on?"var(--pri-s)":"#fff",color:on?"var(--pri-d)":"var(--ink)"}}>
                 {on?"✓ ":""}{s.name}
                 <button onClick={e=>delStudent(s,e)} title={tr("명단에서 빼기","Remove")}
                   style={{background:"none",border:"none",cursor:"pointer",padding:"0 1px",opacity:.5,color:"inherit",fontSize:13,lineHeight:1}}>×</button>
@@ -223,7 +223,7 @@ function AcademyApp(){
               {w.t}{w.badge&&<span className="chip" style={{background:"var(--pri-s)",color:"var(--pri-d)",fontSize:12}}>{w.badge}</span>}
             </div>
             <p style={{fontSize:13.5,color:"var(--sub)",lineHeight:1.7,margin:0,flex:1}}>{w.d}</p>
-            <span style={{fontSize:14,fontWeight:800,color:"var(--pri)"}}>{w.cta}</span>
+            <span style={{fontSize:14,fontWeight:800,color:"var(--pri-d)"}}>{w.cta}</span>
           </div>))}
       </div>
     </section>
@@ -320,14 +320,14 @@ function AcademyApp(){
               <article key={sub.id} className="card" style={{padding:"4px 6px"}}>
                 <button onClick={()=>setOpenSubj(open?null:sub.id)} style={{width:"100%",display:"flex",alignItems:"center",gap:10,background:"none",border:"none",cursor:"pointer",padding:"12px 12px",fontFamily:"inherit"}}>
                   <span style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:16,color:"var(--ink)",flex:1,textAlign:"left"}}>{sub.name}</span>
-                  {nSel>0&&<span className="chip" style={{background:"var(--pri)",color:"#fff"}}>{nSel}{tr(" 단원"," units")}</span>}
+                  {nSel>0&&<span className="chip" style={{background:"var(--pri-d)",color:"#fff"}}>{nSel}{tr(" 단원"," units")}</span>}
                   <span style={{color:"var(--sub)",fontSize:13}}>{open?"▲":"▼"}</span>
                 </button>
                 {open&&(
                   <div style={{display:"flex",flexWrap:"wrap",gap:8,padding:"0 12px 14px"}}>
                     {sub.units.map((u,ui)=>{const on=!!picked[keyOf(sub.id,u)];return(
                       <button key={ui} className="btn sm" onClick={()=>toggleUnit(sub.id,sub.name,u)}
-                        style={{border:"1.5px solid "+(on?"var(--pri)":"var(--line)"),background:on?"var(--pri-s)":"#fff",color:on?"var(--pri-d)":"var(--ink)",fontWeight:on?700:500}}>
+                        style={{border:"1.5px solid "+(on?"var(--pri-d)":"var(--line)"),background:on?"var(--pri-s)":"#fff",color:on?"var(--pri-d)":"var(--ink)",fontWeight:on?700:500}}>
                         {on?"✓ ":""}{u}
                       </button>);})}
                   </div>

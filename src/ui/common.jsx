@@ -49,7 +49,7 @@ function Bar({mastered,total}){const p=total?Math.round((mastered/total)*100):0;
 const ratePct=(n,t)=>t?Math.round(n/t*100):0;
 // 진도율 막대 (라벨 + % + 채워지는 바). tone: pri(개념)·gold(복습)·mint(심화)
 function RateBar({label,pct,tone,compact}){
-  const col=tone==="mint"?"var(--mint)":tone==="gold"?"var(--gold)":"var(--pri)";
+  const col=tone==="mint"?"var(--mint)":tone==="gold"?"var(--gold)":"var(--pri-d)";
   if(compact)return(
     <div style={{minWidth:62}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:4}}>

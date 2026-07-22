@@ -132,7 +132,7 @@ function UnitStudy({edition="student",subjects,onSave,onDone,onCancel}){
                   <div style={{display:"flex",alignItems:"center",gap:8,cursor:"pointer"}} onClick={()=>setOpenSubj(open?null:sj.id)}>
                     <span style={{fontWeight:800,color:"var(--ink)",fontSize:14}}>{sj.name}</span>
                     <span style={{fontSize:11.5,color:"var(--sub)"}}>{sj.chapters.length}{tr("개 단원"," units")}</span>
-                    {nSel>0&&<span className="chip" style={{background:"var(--pri)",color:"#fff"}}>{nSel}</span>}
+                    {nSel>0&&<span className="chip" style={{background:"var(--pri-d)",color:"#fff"}}>{nSel}</span>}
                     <span style={{marginLeft:"auto",color:"var(--sub)"}}>{open?"▾":"▸"}</span>
                   </div>
                   {open&&(
@@ -142,7 +142,7 @@ function UnitStudy({edition="student",subjects,onSave,onDone,onCancel}){
                         return(
                           <button key={ch.name} type="button" onClick={()=>toggle(sj.id,ch.name)} disabled={busy}
                             style={{textAlign:"left",padding:"10px 12px",cursor:busy?"default":"pointer",borderRadius:12,
-                              border:"1.5px solid "+(on?"var(--pri)":"var(--line)"),background:on?"var(--pri-s)":"#FBFAFF",transition:"all .15s"}}>
+                              border:"1.5px solid "+(on?"var(--pri-d)":"var(--line)"),background:on?"var(--pri-s)":"#FBFAFF",transition:"all .15s"}}>
                             <div style={{fontSize:13,fontWeight:700,color:on?"var(--pri-d)":"var(--ink)"}}>{on?"✅ ":""}{ch.name}</div>
                             <div style={{fontSize:11,color:"var(--sub)",marginTop:3,lineHeight:1.5}}>{ch.topics.join(" · ")}</div>
                           </button>
@@ -160,7 +160,7 @@ function UnitStudy({edition="student",subjects,onSave,onDone,onCancel}){
       {err&&<div className="err">{err}</div>}
       {busy&&(
         <div style={{position:"sticky",bottom:0,zIndex:10,background:"var(--card)",
-          border:"2px solid var(--pri)",borderRadius:14,padding:"14px 16px",
+          border:"2px solid var(--pri-d)",borderRadius:14,padding:"14px 16px",
           boxShadow:"0 4px 24px rgba(108,92,231,.18)",display:"flex",flexDirection:"column",gap:8}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
             <span style={{fontSize:13,fontWeight:600,color:progress===100?"var(--mint)":"var(--pri-d)"}}>{busyMsg||tr("만드는 중…","Working…")}</span>
@@ -168,7 +168,7 @@ function UnitStudy({edition="student",subjects,onSave,onDone,onCancel}){
           </div>
           <div style={{height:12,borderRadius:8,background:"#F0EDFA",overflow:"hidden"}}>
             <div style={{height:"100%",borderRadius:8,
-              background:progress===100?"var(--mint)":"linear-gradient(90deg,var(--pri),var(--mint))",
+              background:progress===100?"var(--mint)":"linear-gradient(90deg,var(--pri-d),var(--mint))",
               width:progress+"%",transition:"width .5s ease"}}/>
           </div>
           {progress<100&&<span style={{fontSize:11.5,color:"var(--sub)"}}>{tr("페이지를 닫지 마. 단원마다 과외 내용을 쓰고 있어 (단원당 30초 정도).","Don't close the page — writing content per unit (~30s each).")}</span>}

@@ -369,7 +369,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
         <div style={lblS("#9B1C1C")}>🌱 {T("성장이 필요한 부분","Growth areas")}</div>
         {a.growth.map((s,i)=><div key={i} style={itemS}>· <b><MathText text={String(s.label||"")} tag="span"/></b>{s.evidence?<> — <MathText text={String(s.evidence)} tag="span"/></>:null}</div>)}
       </div>:null,
-      a.advice?<div key="ad" style={{background:"#fff",border:"1px solid var(--pri)",borderRadius:10,padding:"10px 13px",fontSize:13.5,lineHeight:1.65}}><b style={{color:"var(--pri-d)"}}>🎯 {T("학습 제언","Advice")}:</b> <MathText text={String(a.advice)} tag="span"/></div>:null
+      a.advice?<div key="ad" style={{background:"#fff",border:"1px solid var(--pri-d)",borderRadius:10,padding:"10px 13px",fontSize:13.5,lineHeight:1.65}}><b style={{color:"var(--pri-d)"}}>🎯 {T("학습 제언","Advice")}:</b> <MathText text={String(a.advice)} tag="span"/></div>:null
     ];
   }
 
@@ -396,7 +396,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
             <div className="spinner"/>
             <p className="muted" style={{marginBottom:10}}>{T("최상 퀄리티로 채점 중… 손글씨 근거까지 꼼꼼히 봐","Grading at top quality — reading your handwritten reasoning too")}</p>
             <div style={{width:"100%",maxWidth:320}}>
-              <div className="bar" style={{height:10}}><i style={{width:(items.length?Math.round(gradeProg/items.length*100):0)+"%",background:"linear-gradient(90deg,var(--pri),var(--mint))"}}/></div>
+              <div className="bar" style={{height:10}}><i style={{width:(items.length?Math.round(gradeProg/items.length*100):0)+"%",background:"linear-gradient(90deg,var(--pri-d),var(--mint))"}}/></div>
               <div style={{textAlign:"center",fontSize:12,color:"var(--sub)",marginTop:6}}>{gradeProg}/{items.length} {T("문항","graded")}</div>
             </div>
             <Cheer style={{marginTop:12}}/>
@@ -421,7 +421,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
               <div style={{display:"flex",flexDirection:"column",gap:9,marginBottom:14}}>
                 {q.choices.map((ch,i)=>{const on=a.choice===i;return(
                   <button key={i} type="button" onClick={()=>setChoice(i)}
-                    style={{textAlign:"left",padding:"12px 15px",borderRadius:12,border:"1.5px solid "+(on?"var(--pri)":"var(--line)"),
+                    style={{textAlign:"left",padding:"12px 15px",borderRadius:12,border:"1.5px solid "+(on?"var(--pri-d)":"var(--line)"),
                       background:on?"var(--pri-s)":"#FBFAFF",cursor:"pointer",display:"flex",gap:10,alignItems:"center"}}>
                     <span style={{fontWeight:800,color:on?"var(--pri-d)":"var(--sub)"}}>{LET[i]}</span>
                     <MathText text={ch} tag="span" style={{fontSize:15,lineHeight:1.5}}/>
@@ -453,8 +453,8 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
                 <button key={qq.id} type="button" onClick={()=>goto(i)}
                   title={answered(i)?T("응답함","answered"):T("미응답","blank")}
                   style={{width:30,height:30,borderRadius:8,fontSize:12,fontWeight:700,cursor:"pointer",
-                    border:"1.5px solid "+(i===idx?"var(--pri)":"var(--line)"),
-                    background:i===idx?"var(--pri)":answered(i)?"var(--pri-s)":"#fff",
+                    border:"1.5px solid "+(i===idx?"var(--pri-d)":"var(--line)"),
+                    background:i===idx?"var(--pri-d)":answered(i)?"var(--pri-s)":"#fff",
                     color:i===idx?"#fff":answered(i)?"var(--pri-d)":"var(--sub)"}}>{i+1}</button>
               ))}
             </div>
@@ -574,7 +574,7 @@ function Exam({deck,topic,onExit,student,academy,academyName,preset}){
           <div id="parent-report" className="card qcard" style={{maxWidth:760,margin:"0 auto",padding:"24px 26px"}}>
             <style>{`@media print{body *{visibility:hidden!important}#parent-report,#parent-report *{visibility:visible!important}#parent-report{position:absolute;left:0;top:0;width:100%;max-width:none;border:none;box-shadow:none;margin:0}.report-noprint{display:none!important}}`}</style>
             {/* 레터헤드 */}
-            <div style={{textAlign:"center",borderBottom:"3px double var(--pri)",paddingBottom:14,marginBottom:18}}>
+            <div style={{textAlign:"center",borderBottom:"3px double var(--pri-d)",paddingBottom:14,marginBottom:18}}>
               <div style={{fontSize:13,fontWeight:700,letterSpacing:".06em",color:"var(--pri-d)"}}>{academyName||T("○○ 학원","Academy")}</div>
               <div style={{fontSize:24,fontWeight:800,color:"var(--ink)",letterSpacing:"-.01em",margin:"4px 0 2px"}}>{T("레벨테스트 진단 리포트","Level Test Diagnostic Report")}</div>
               <div style={{fontSize:11.5,color:"var(--sub)"}}>{T("학부모 상담용","For parent consultation")} · {new Date().toLocaleDateString(examLang==="en"?"en-US":"ko-KR",{year:"numeric",month:"long",day:"numeric"})}</div>

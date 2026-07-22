@@ -1208,8 +1208,8 @@ function Study({deck:initial,subjects,onExit}){
                   <>
                     <div style={{position:"relative",borderRadius:16}}>
                       <div style={{background:"var(--pri-s)",border:"1.5px solid #C8C2F0",borderRadius:16,padding:"18px 20px"}}>
-                        <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:11,letterSpacing:".6px",color:"var(--pri)",marginBottom:12,display:"flex",alignItems:"center",gap:5}}>
-                          <span style={{width:6,height:6,borderRadius:"50%",background:"var(--pri)",display:"inline-block"}}/>{T("개념 설명","Concept explainer")}
+                        <div style={{fontFamily:"'Inter',sans-serif",fontWeight:700,fontSize:11,letterSpacing:".6px",color:"var(--pri-d)",marginBottom:12,display:"flex",alignItems:"center",gap:5}}>
+                          <span style={{width:6,height:6,borderRadius:"50%",background:"var(--pri-d)",display:"inline-block"}}/>{T("개념 설명","Concept explainer")}
                         </div>
                         <MathText text={dontknow} tag="div" style={{fontSize:14.5,lineHeight:2.1,color:"var(--ink)"}}/>
                       </div>
@@ -1282,7 +1282,7 @@ function Study({deck:initial,subjects,onExit}){
                     </div>
                     <div style={{height:10,borderRadius:8,background:"#F0EDFA",overflow:"hidden"}}>
                       <div style={{height:"100%",borderRadius:8,
-                        background:gradeProg>=100?"var(--mint)":"linear-gradient(90deg,var(--pri),var(--mint))",
+                        background:gradeProg>=100?"var(--mint)":"linear-gradient(90deg,var(--pri-d),var(--mint))",
                         width:gradeProg+"%",transition:"width .3s ease"}}/>
                     </div>
                   </div>
@@ -1332,11 +1332,11 @@ function Study({deck:initial,subjects,onExit}){
                 {phase==="answering"&&(
                   <>
                     {concept?.deriveMode==="derive"&&(
-                      <button className="btn gho sm" style={{borderColor:"var(--pri)",color:"var(--pri-d)"}}
+                      <button className="btn gho sm" style={{borderColor:"var(--pri-d)",color:"var(--pri-d)"}}
                         onClick={startDerive}>{T("✏️ 직접 유도해볼게","✏️ Derive it myself")}</button>
                     )}
                     {q?.source==="기출"&&(
-                      <button className="btn gho sm" style={{alignSelf:"flex-start",borderColor:"var(--pri)",color:"var(--pri-d)"}}
+                      <button className="btn gho sm" style={{alignSelf:"flex-start",borderColor:"var(--pri-d)",color:"var(--pri-d)"}}
                         onClick={retryVariant} disabled={phase==="grading"}
                         title={T("기출은 이미 아니까 숫자·상황만 바꾼 변형문제로 바로 풀기","Already know this past exam — jump straight to a variant (numbers/situation changed)")}>
                         {T("🔄 변형문제로 바로 풀래","🔄 Jump to a variant")}</button>
