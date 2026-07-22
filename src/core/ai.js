@@ -141,10 +141,22 @@ async function callProxyClaude(system,userContent,wantJson,opts={},signal){
   return parseJsonLoose(clean.slice(s,e>s?e+1:clean.length));
 }
 async function callAI(system,userContent,wantJson,opts={},signal){
-  if(opts.lang==="en")system=
-    "WRITE YOUR ENTIRE RESPONSE IN ENGLISH. Even though the instructions below and the study material may be in Korean, every sentence you output — questions, feedback, explanations, hints, model answers, table cells, graph labels — MUST be in natural English. Translate ideas from Korean source material into English; never reply in Korean prose. The ONLY exception: if a strict output format below lists fixed Korean tokens for the fields QTYPE / GAP_TYPE / DEPTH / VERDICT, keep those exact tokens (recall/understand/apply; 개념누락/이해얕음/핵심비껴감/표현부족/갭없음; 암기 수준/이해 수준/설명가능 수준/응용가능 수준; correct/partial/incorrect). Everything else = English.\n\n"
-    +system
-    +"\n\n[REMINDER: Respond in ENGLISH only. Do not drift back to Korean even if the source is Korean.]";
+  if(opts.lang==="en"){
+    system=
+      "WRITE YOUR ENTIRE RESPONSE IN ENGLISH. Even though the instructions below and the study material may be in Korean, every sentence you output — questions, feedback, explanations, hints, model answers, table cells, graph labels — MUST be in natural English. Translate ideas from Korean source material into English; never reply in Korean prose. The ONLY exception: if a strict output format below lists fixed Korean tokens for the fields QTYPE / GAP_TYPE / DEPTH / VERDICT, keep those exact tokens (recall/understand/apply; 개념누락/이해얕음/핵심비껴감/표현부족/갭없음; 암기 수준/이해 수준/설명가능 수준/응용가능 수준; correct/partial/incorrect). Everything else = English.\n\n"
+      +system
+      +"\n\n[REMINDER: Respond in ENGLISH only. Do not drift back to Korean even if the source is Korean.]";
+    // 시스템 프롬프트뿐 아니라 유저 메시지 맨 끝에도 리마인더를 붙임 — 유저 턴이 온통 한국어(자료·문제·학습자 답안)일 때
+    // 모델이 "가장 최근에 읽은 지시"에 더 크게 끌려 한국어로 새는 경우가 있어, 생성 직전 마지막 컨텍스트에도 못박아둠.
+    const enTail="\n\n[REMINDER: Answer in English only, regardless of the language above.]";
+    if(typeof userContent==="string")userContent=userContent+enTail;
+    else if(Array.isArray(userContent)){
+      userContent=[...userContent];
+      const lastTextIdx=userContent.map(b=>b?.type).lastIndexOf("text");
+      if(lastTextIdx>=0)userContent[lastTextIdx]={...userContent[lastTextIdx],text:(userContent[lastTextIdx].text||"")+enTail};
+      else userContent.push({type:"text",text:enTail});
+    }
+  }
   const m=opts.model||CFG.model;
   const primaryGemini=m.startsWith("gemini");
   const runPrimary=()=>COMPANY_MODE
