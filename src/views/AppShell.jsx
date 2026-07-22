@@ -162,7 +162,7 @@ function App({edition="general"}){
               </button>
             :<button className="btn gho sm" onClick={login}>{tr("🔑 로그인","🔑 Sign in")}</button>
           )}
-          <button className="btn gho sm" onClick={()=>setView("settings")}>{tr("⚙️ 설정","⚙️ Settings")}</button>
+          <button className="btn gho sm" onClick={()=>setView("settings")}>{tr("설정","Settings")}</button>
         </div>
       </div>
 
