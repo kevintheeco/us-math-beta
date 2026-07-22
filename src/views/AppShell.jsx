@@ -150,7 +150,7 @@ function App({edition="general"}){
       )}
       <div className="hd">
         <div className="brand" onClick={()=>setView((CFG.key||COMPANY_MODE)?"home":"onboard")}>
-          <Prof size={44}/><div><h1>{tr("니가 교수","You're the Prof")}</h1><div className="tag">{isStudent?tr("중·고등 수학 — 니가 설명해봐, 내가 채점할게","Middle·High math — you explain, I'll grade"):tr("니가 설명해봐, 내가 채점할게","You explain, I'll grade")}</div></div>
+          <Prof size={44}/><div><h1 className="wordmark">Provee<span className="wm-dot"/></h1><div className="tag">{isStudent?tr("중·고등 수학 — 니가 설명해봐, 내가 채점할게","Middle·High math — you explain, I'll grade"):tr("니가 설명해봐, 내가 채점할게","You explain, I'll grade")}</div></div>
         </div>
         <div className="hd-r">
           {view!=="home"&&CFG.key&&<button className="btn gho sm" onClick={()=>{refresh();setView("home");}}>{tr("← 목록","← Back")}</button>}
