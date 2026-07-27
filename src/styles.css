@@ -1,16 +1,22 @@
 :root {
-  /* brand tokens */
-  --paper:#F5F4EA; --surface:#F7F7F4; --ink:#111111; --ink-soft:#3A3A38; --warm-gray:#908E86; --line:#E4E2D8;
-  --rust:#C14F2F; --rust-hover:#9E3E22; --rust-tint:#F0DDD1;
-  --success:#4F7A46; --success-tint:#E3EDDB; --success-text:#35562F;
-  --warning:#C4881F; --warning-tint:#F4E6C6; --warning-text:#7A5410;
-  --error:#A82C3A; --error-tint:#F0D6DA; --error-text:#6E1D26;
+  /* brand tokens — provee.kr(회사 소개 사이트)의 팔레트에 맞춘 값.
+     예전엔 러스트(#C14F2F)였는데, 소개 사이트를 보고 들어온 사람에게 같은
+     회사로 읽히도록 와인(#8A1C2B)으로 통일했다. 구조는 그대로 두고 값만 바꿨다. */
+  --paper:#FAF6EC; --surface:#FFFDF8; --ink:#1E1811; --ink-soft:#544B3D; --warm-gray:#8A7E6A; --line:#E4DAC7;
+  --wine:#8A1C2B; --wine-hover:#5E1220; --wine-tint:#F3E3E0;
+  /* 옛 이름 유지 — 이 이름을 쓰던 곳이 그대로 돌아가게 */
+  --rust:var(--wine); --rust-hover:var(--wine-hover); --rust-tint:var(--wine-tint);
+  --success:#3F6B3A; --success-tint:#EDF3EA; --success-text:#2E5029;
+  --warning:#A8791C; --warning-tint:#F8F1DF; --warning-text:#7A5410;
+  --error:#B0442E; --error-tint:#FAEDE8; --error-text:#8A3220;
   /* existing app variable names — aliased to the brand tokens above so nothing else has to change */
   --bg:var(--paper); --card:var(--surface); --sub:var(--warm-gray);
-  --pri:var(--rust); --pri-d:var(--rust-hover); --pri-s:var(--rust-tint);
-  --mint:#27C2A0; --rose:#FF6B8A; --gold:#FFC24B; --peach:#FF8E72;
-  --sh: 0 14px 34px -16px rgba(0,0,0,.14);
-  --sh-sm: 0 6px 16px -10px rgba(0,0,0,.16);
+  --pri:var(--wine); --pri-d:var(--wine-hover); --pri-s:var(--wine-tint);
+  /* 판정·진행 표시 — 예전엔 형광 민트·핑크·노랑이라 아이보리 위에서 그것만 튀었다.
+     위에 정의해둔 브랜드 색(success/warning/error)에 연결한다. */
+  --mint:var(--success); --rose:var(--error); --gold:var(--warning); --peach:#C06A3E;
+  --sh: 0 1px 2px rgba(30,24,17,.04),0 6px 14px -8px rgba(30,24,17,.14),inset 0 1.5px 3px rgba(255,255,255,.9);
+  --sh-sm: 0 1px 2px rgba(30,24,17,.06),0 4px 10px -6px rgba(30,24,17,.2);
 }
 /* 학원용(#academy) 전용 — 단정한 B2B 테마. 개인앱엔 영향 없음(스코프 한정) */
 body:has(.academy-skin){background:#EDF1F6}
@@ -25,8 +31,8 @@ body:has(.academy-skin){background:#EDF1F6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg)}
 body{font-family:'Noto Sans KR','Segoe UI Symbol','Apple Symbols','Symbola',system-ui,sans-serif;color:var(--ink);
-  background:radial-gradient(80% 50% at 100% 0%,#FBF9EE 0%,transparent 60%),
-             radial-gradient(70% 45% at 0% 8%,#FFE9E0 0%,transparent 55%),var(--bg);
+  background:radial-gradient(80% 50% at 100% 0%,#F7EFE0 0%,transparent 60%),
+             radial-gradient(70% 45% at 0% 8%,#F3E3E0 0%,transparent 55%),var(--bg);
   min-height:100vh}
 #root{max-width:1440px;margin:0 auto;padding:18px clamp(14px,3vw,28px) 60px}
 
@@ -38,7 +44,7 @@ body{font-family:'Noto Sans KR','Segoe UI Symbol','Apple Symbols','Symbola',syst
 .btn.pri{background:var(--pri);color:#fff;border:1.5px solid var(--pri-d);box-shadow:var(--sh-sm)}
 .btn.pri:hover:not(:disabled){background:var(--pri-d);color:#fff;border-color:var(--pri-d)}
 .btn.gho{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:500}
-.btn.gho:hover:not(:disabled){border-color:#C8BFA0}
+.btn.gho:hover:not(:disabled){border-color:#D9C9A8}
 .btn.gho.on{border-color:var(--pri-d);color:var(--pri-d);background:var(--pri-s)}
 .btn.ico{padding:9px 11px;font-size:16px;line-height:1}
 .btn.sm{padding:8px 13px;font-size:13px;border-radius:11px}
@@ -66,7 +72,7 @@ body{font-family:'Noto Sans KR','Segoe UI Symbol','Apple Symbols','Symbola',syst
 .sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
 .sub-tab{font-family:'Inter',sans-serif;font-weight:700;font-size:13px;padding:7px 16px;border-radius:999px;
   border:1.5px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;transition:all .2s}
-.sub-tab:hover{border-color:#C8BFA0;color:var(--ink)}
+.sub-tab:hover{border-color:#D9C9A8;color:var(--ink)}
 .sub-tab.on{background:var(--pri);color:#fff;border-color:var(--pri-d);box-shadow:var(--sh-sm)}
 .sub-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
 
@@ -88,7 +94,7 @@ body{font-family:'Noto Sans KR','Segoe UI Symbol','Apple Symbols','Symbola',syst
   background:linear-gradient(90deg,var(--mint),#6FE0C4);transition:width .5s}
 .deck .acts{display:flex;gap:8px;margin-top:auto}
 .empty{padding:30px 20px;text-align:center;color:var(--sub);border-radius:22px;
-  border:1.5px dashed #D9D5C4;background:#FBFAF2}
+  border:1.5px dashed #DDD2BC;background:#FAF8F0}
 
 /* ── FORM / ADD ── */
 .panel{max-width:900px;margin:0 auto;padding:26px;border-radius:24px;display:flex;flex-direction:column;gap:14px}
